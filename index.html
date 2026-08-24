@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viral Outlier Tracker — Private Beta Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              purple: '#8B5CF6',
+              cyan: '#06B6D4',
+              dark: '#0B0D14',
+              card: '#121624',
+              border: '#232A42'
+            }
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.4)' },
+              '100%': { boxShadow: '0 0 35px rgba(6, 182, 212, 0.6)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #07090E;
+      color: #F3F4F6;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 antialiased font-sans selection:bg-brand-purple selection:text-white">
+
+  <!-- Main Container -->
+  <main class="w-full max-w-lg mx-auto my-auto">
+    
+    <!-- Top Pill Badge -->
+    <div class="flex justify-center mb-6">
+      <div id="statusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-purple/10 border border-brand-purple/30 text-purple-300 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span id="badgeText">🔥 LIVE BETA ACCESS — STRICTLY 50 SPOTS</span>
+      </div>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="bg-brand-card/90 backdrop-blur-xl border border-brand-border rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      
+      <!-- Subtle Decorative Top Line -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-brand-purple via-brand-cyan to-brand-purple"></div>
+
+      <!-- Main Headline -->
+      <div class="text-center mb-6">
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight mb-3">
+          Find <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">Viral Outlier Reels</span> In 10 Seconds
+        </h1>
+        <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+          Stop guessing what to post. Scan your competitors' profiles and automatically surface format ideas that got <span class="text-white font-medium">3x to 10x more likes</span> than normal.
+        </p>
+      </div>
+
+      <!-- STATE 1: ACTIVE (SPOTS AVAILABLE) -->
+      <div id="stateActive" class="space-y-6">
+        
+        <!-- Live Spots Left Box -->
+        <div class="bg-brand-dark/70 border border-brand-border/80 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-semibold mb-2">
+            <span class="text-gray-300 flex items-center gap-1.5">
+              <span>⚡</span> Spots Claimed
+            </span>
+            <span id="spotsText" class="text-purple-300 font-bold">
+              Calculating...
+            </span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full bg-gray-800/80 rounded-full h-3 overflow-hidden p-0.5 border border-gray-700/50">
+            <div id="spotsBar" class="bg-gradient-to-r from-brand-purple to-brand-cyan h-full rounded-full transition-all duration-700 w-0"></div>
+          </div>
+          <div class="mt-2 text-center">
+            <span id="remainingBadge" class="text-[11px] sm:text-xs text-emerald-400 font-medium bg-emerald-500/10 px-2.5 py-0.5 rounded-md border border-emerald-500/20">
+              Only a few spots remaining
+            </span>
+          </div>
+        </div>
+
+        <!-- Value Bullet Points -->
+        <div class="space-y-2.5 text-xs sm:text-sm text-gray-300">
+          <div class="flex items-start gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+            <span><strong>Instant Outlier Detection:</strong> Extracts median averages and flags outlier reels automatically.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+            <span><strong>1-Click Inspiration:</strong> Direct links to viral reels so you can format-clone winning concepts.</span>
+          </div>
+          <div class="flex items-start gap-2.5">
+            <div class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0 text-xs font-bold mt-0.5">✓</div>
+            <span><strong>Private IG Group:</strong> Get tool link + direct feedback inside Vidit's private Instagram circle.</span>
+          </div>
+        </div>
+
+        <!-- Big CTA Button -->
+        <div class="pt-2">
+          <button id="claimBtn" onclick="handleClaimSpot()" class="w-full py-4 px-6 rounded-2xl font-bold text-white text-base sm:text-lg bg-gradient-to-r from-brand-purple to-brand-cyan hover:opacity-95 active:scale-[0.98] transition-all shadow-lg hover:shadow-cyan-500/25 flex items-center justify-center gap-2 group cursor-pointer">
+            <span>Claim Spot & Join Private IG Group</span>
+            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+          <p class="text-center text-[11px] text-gray-500 mt-2.5">
+            🔒 Free for the first 50 creators • Instant DM Group Access
+          </p>
+        </div>
+
+      </div>
+
+      <!-- STATE 2: SOLD OUT / WAITLIST FORM -->
+      <div id="stateSoldOut" class="space-y-5 hidden">
+        
+        <div class="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 text-center">
+          <span class="text-2xl mb-1 block">🚨</span>
+          <h3 class="text-base font-bold text-red-400">All 50 Beta Spots Have Been Claimed!</h3>
+          <p class="text-xs text-gray-300 mt-1">
+            Batch #1 is now closed to maintain close support. Join the VIP priority waitlist below to get first access when Batch #2 opens.
+          </p>
+        </div>
+
+        <!-- Waitlist Form -->
+        <form id="waitlistForm" onsubmit="handleWaitlistSubmit(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Your Full Name *</label>
+            <input type="text" id="w_name" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-dark/80 border border-brand-border text-white text-sm focus:outline-none focus:border-brand-purple transition-colors">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">WhatsApp / Phone Number *</label>
+            <input type="tel" id="w_phone" required placeholder="e.g. +91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-dark/80 border border-brand-border text-white text-sm focus:outline-none focus:border-brand-purple transition-colors">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Email Address *</label>
+            <input type="email" id="w_email" required placeholder="e.g. rahul@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-dark/80 border border-brand-border text-white text-sm focus:outline-none focus:border-brand-purple transition-colors">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Instagram Username (Optional)</label>
+            <input type="text" id="w_ig" placeholder="e.g. @rahul.creates" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-dark/80 border border-brand-border text-white text-sm focus:outline-none focus:border-brand-purple transition-colors">
+          </div>
+
+          <button type="submit" id="w_submitBtn" class="w-full mt-2 py-3.5 px-6 rounded-xl font-bold text-white text-sm sm:text-base bg-gradient-to-r from-brand-purple to-brand-cyan hover:opacity-95 active:scale-[0.98] transition-all shadow-md cursor-pointer flex items-center justify-center gap-2">
+            <span>Join Batch #2 Priority Waitlist</span>
+            <span>🚀</span>
+          </button>
+        </form>
+
+        <!-- Waitlist Success Screen -->
+        <div id="waitlistSuccess" class="hidden text-center py-6 space-y-3">
+          <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl">
+            ✓
+          </div>
+          <h3 class="text-lg font-bold text-white">You're on the VIP Waitlist!</h3>
+          <p class="text-xs text-gray-400 max-w-xs mx-auto">
+            We will notify you via WhatsApp / Email as soon as the next 50 spots unlock. Watch your messages!
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Footer Credit -->
+    <footer class="text-center mt-6 text-xs text-gray-600">
+      Built for creators by <a href="https://instagram.com/vidit.creates" target="_blank" class="text-gray-400 hover:text-purple-400 transition-colors underline">Vidit</a>
+    </footer>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+    const IG_GROUP_LINK = "https://ig.me/j/Aba-zDJBiqiJi0HA/";
+    
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQnPsw_VJyqYeVrnpnvVuVhsu8ldmg47ikXACRvrI7NbGc79JCgoJ2LnW9Zy7WH5DWNA/exec";
+
+    let currentClicks = 0;
+    let maxLimit = 50;
+
+    // Fetch live status on page load
+    async function loadStatus() {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+        // Fallback demo mode if script is not connected yet
+        updateUI({ clicks: 12, maxLimit: 50, remaining: 38, isFull: false });
+        return;
+      }
+
+      try {
+        const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=get_status`);
+        const data = await res.json();
+        updateUI(data);
+      } catch (err) {
+        console.warn("Using fallback counter:", err);
+        updateUI({ clicks: 14, maxLimit: 50, remaining: 36, isFull: false });
+      }
+    }
+
+    function updateUI(data) {
+      currentClicks = data.clicks || 0;
+      maxLimit = data.maxLimit || 50;
+      const remaining = Math.max(0, maxLimit - currentClicks);
+      const isFull = data.isFull || currentClicks >= maxLimit;
+
+      const percentage = Math.min(100, Math.round((currentClicks / maxLimit) * 100));
+
+      document.getElementById("spotsText").innerText = `${currentClicks} / ${maxLimit} (${remaining} left)`;
+      document.getElementById("spotsBar").style.width = `${percentage}%`;
+
+      if (remaining <= 10) {
+        document.getElementById("remainingBadge").className = "text-[11px] sm:text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-0.5 rounded-md border border-amber-500/30 animate-pulse";
+        document.getElementById("remainingBadge").innerText = `🔥 ALMOST FULL: Only ${remaining} spots left!`;
+      } else {
+        document.getElementById("remainingBadge").innerText = `⚡ ${remaining} spots remaining for Batch #1`;
+      }
+
+      if (isFull) {
+        showSoldOut();
+      }
+    }
+
+    function showSoldOut() {
+      document.getElementById("stateActive").classList.add("hidden");
+      document.getElementById("stateSoldOut").classList.remove("hidden");
+      
+      const badge = document.getElementById("statusBadge");
+      badge.className = "inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/10 border border-red-500/30 text-red-300 text-xs sm:text-sm font-semibold tracking-wide shadow-sm";
+      document.getElementById("badgeText").innerText = "🔒 BATCH #1 FULL — WAITLIST OPEN";
+    }
+
+    // Handle Claim Spot Click
+    async function handleClaimSpot() {
+      const btn = document.getElementById("claimBtn");
+      btn.innerHTML = `<span>Connecting to Group...</span>`;
+      btn.disabled = true;
+
+      // 1. Tell Google Sheet to record a click
+      if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+        try {
+          fetch(`${GOOGLE_SCRIPT_URL}?action=claim_spot`, { method: "POST", mode: "no-cors" });
+        } catch (e) {}
+      }
+
+      // 2. Redirect to Instagram Group
+      setTimeout(() => {
+        window.location.href = IG_GROUP_LINK;
+      }, 500);
+    }
+
+    // Handle Waitlist Submission
+    async function handleWaitlistSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById("w_submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span>Saving your spot...</span>`;
+
+      const payload = {
+        name: document.getElementById("w_name").value,
+        phone: document.getElementById("w_phone").value,
+        email: document.getElementById("w_email").value,
+        igHandle: document.getElementById("w_ig").value
+      };
+
+      if (GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT")) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+        } catch (err) {
+          console.error("Waitlist error:", err);
+        }
+      }
+
+      document.getElementById("waitlistForm").classList.add("hidden");
+      document.getElementById("waitlistSuccess").classList.remove("hidden");
+    }
+
+    // Initialize on load
+    loadStatus();
+  </script>
+</body>
+</html>
