@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reelution — Instagram Outlier Intelligence</title>
+  
+  <!-- Fonts: Geist / Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Vercel Web Analytics & Insights -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+  
+  <!-- Theme Init Script (Zero Flash) -->
+  <script>
+    if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Geist', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Technical Slider Track */
+    input[type=range] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 2px;
+    }
+    .dark input[type=range] {
+      background: #27272a;
+    }
+    input[type=range] {
+      background: #e4e4e7;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .dark input[type=range]::-webkit-slider-thumb {
+      background: #fafafa;
+      border: 1px solid #71717a;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      background: #18181b;
+      border: 1px solid #a1a1aa;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col justify-between font-sans bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-[#fafafa] transition-colors selection:bg-zinc-200 dark:selection:bg-zinc-800">
+
+  <!-- 1. Header: Minimal / Vercel-Linear Style -->
+  <header class="w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-[#09090b]/95 backdrop-blur sticky top-0 z-50 transition-colors">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      
+      <!-- Brand Logo (Dual Mode: Light & Dark) -->
+      <div class="flex items-center">
+        <!-- Light Mode Logo -->
+        <div class="flex dark:hidden items-center gap-2.5">
+          <img src="logo-light.png" alt="Reelution" class="h-7 sm:h-8 w-auto object-contain">
+          <span class="font-semibold text-sm sm:text-base tracking-tight text-zinc-900">Reelution</span>
+        </div>
+
+        <!-- Dark Mode Logo -->
+        <div class="hidden dark:flex items-center gap-2.5">
+          <img src="logo-dark.png" alt="Reelution" class="h-7 sm:h-8 w-auto object-contain">
+          <span class="font-semibold text-sm sm:text-base tracking-tight text-zinc-100">Reelution</span>
+        </div>
+      </div>
+
+      <!-- Actions: Theme Toggle + VIP Chat -->
+      <div class="flex items-center gap-2">
+        
+        <!-- Dark / Light Mode Toggle Button -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="h-8 w-8 rounded-md flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <div class="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800"></div>
+
+        <!-- VIP Chat Button -->
+        <a href="https://ig.me/j/Aba-zDJBiqiJi0HA/" target="_blank" rel="noopener noreferrer" class="h-8 px-3 rounded-md text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-900 border border-transparent hover:border-zinc-200 dark:hover:border-zinc-800 transition-colors flex items-center gap-1.5">
+          <span>VIP Chat</span>
+          <span class="text-zinc-400 dark:text-zinc-500 text-[10px]">↗</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Stage -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+    
+    <!-- 2. Hero: High Contrast / Left Aligned -->
+    <div class="space-y-1.5 border-b border-zinc-200 dark:border-zinc-800/60 pb-6">
+      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Reverse-engineer what's actually going viral right now.
+      </h1>
+      <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl">
+        Discover hyper-viral reels from competitors to map formats and hooks.
+      </p>
+    </div>
+
+    <!-- 3. Input Engine: shadcn/ui Card Component -->
+    <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-5 sm:p-6 space-y-5 shadow-sm dark:shadow-none transition-colors">
+      
+      <!-- Handles Textarea -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label for="competitorInput" class="font-medium text-zinc-800 dark:text-zinc-200">Competitor Handles</label>
+          <span class="text-zinc-500 font-mono text-[11px]">@handles (one per line)</span>
+        </div>
+
+        <textarea id="competitorInput" rows="3" class="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-900 dark:text-zinc-100 font-mono text-xs placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-500 transition-all resize-none" placeholder="@editz.sabyy&#10;@saiyam.io&#10;@vidit.creates">@vidit.creates</textarea>
+
+        <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-0.5">
+          <div class="flex items-center gap-2">
+            <span>Quick test:</span>
+            <button onclick="addPreset('vidit.creates')" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-2">+ @vidit.creates</button>
+          </div>
+          <button onclick="clearInput()" class="hover:text-zinc-700 dark:hover:text-zinc-300">Clear</button>
+        </div>
+      </div>
+
+      <!-- Sliders: Technical Dual Controls -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-zinc-200 dark:border-zinc-800/80">
+        
+        <!-- Outlier Sensitivity -->
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800/60 bg-zinc-50 dark:bg-[#09090b] p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-600 dark:text-zinc-400 font-medium">Outlier Sensitivity</span>
+            <span id="multiplierBadge" class="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-200 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded-sm border border-zinc-300 dark:border-zinc-700">2.0x</span>
+          </div>
+          <input id="multiplierInput" type="range" min="1.5" max="5.0" step="0.5" value="2.0" class="w-full">
+          <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+            <span>1.5x (More results)</span>
+            <span>5.0x (Hyper-viral)</span>
+          </div>
+        </div>
+
+        <!-- Max Reel Age -->
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800/60 bg-zinc-50 dark:bg-[#09090b] p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-zinc-600 dark:text-zinc-400 font-medium">Max Reel Age</span>
+            <span id="daysBadge" class="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-200 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded-sm border border-zinc-300 dark:border-zinc-700">20d</span>
+          </div>
+          <input id="daysInput" type="range" min="7" max="60" step="1" value="20" class="w-full">
+          <div class="flex justify-between text-[10px] font-mono text-zinc-500">
+            <span>7d (Past week)</span>
+            <span>60d (Past 2 mo)</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Primary CTA Button (Solid High-Contrast) -->
+      <button id="scanBtn" onclick="runScanner()" class="w-full h-10 rounded-md bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-semibold text-xs tracking-tight flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm">
+        <span>Run Scan</span>
+        <span class="text-[10px] font-mono text-zinc-400 dark:text-zinc-600 border border-zinc-700 dark:border-zinc-300 rounded px-1 hidden sm:inline">⌘ + ↵</span>
+      </button>
+
+      <!-- Telemetry Status Box -->
+      <div id="statusBox" class="hidden p-3 rounded-md bg-zinc-100 dark:bg-[#09090b] border border-zinc-300 dark:border-zinc-700 text-xs font-mono text-zinc-600 dark:text-zinc-400 flex items-center gap-2.5">
+        <div class="w-3.5 h-3.5 border-2 border-zinc-600 dark:border-zinc-400 border-t-transparent rounded-full animate-spin"></div>
+        <span id="statusMsg" class="truncate">Connecting to scraper cluster...</span>
+      </div>
+
+    </div>
+
+    <!-- 4. Results Dashboard (Populated State) -->
+    <div id="resultsSection" class="hidden space-y-6">
+      
+      <!-- 4 Dense KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-3.5 space-y-1">
+          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Accounts Scanned</div>
+          <div id="statAccounts" class="text-xl font-semibold font-mono text-zinc-900 dark:text-zinc-100">0</div>
+        </div>
+
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-3.5 space-y-1">
+          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Total Reels</div>
+          <div id="statReels" class="text-xl font-semibold font-mono text-zinc-900 dark:text-zinc-100">0</div>
+        </div>
+
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-3.5 space-y-1">
+          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Outliers Isolated</div>
+          <div id="statOutliers" class="text-xl font-semibold font-mono text-zinc-900 dark:text-zinc-100">0</div>
+        </div>
+
+        <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-3.5 space-y-1">
+          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Peak Multiplier</div>
+          <div id="statPeak" class="text-xl font-semibold font-mono text-amber-600 dark:text-amber-400">0.0x</div>
+        </div>
+
+      </div>
+
+      <!-- Compact Data Grid (shadcn/ui Table) -->
+      <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] overflow-hidden">
+        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+          <div class="text-xs font-semibold text-zinc-900 dark:text-zinc-200">Isolated Outliers</div>
+          <div class="text-[11px] font-mono text-zinc-500"><span id="outlierCountBadge">0</span> matching reels</div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] text-[11px] font-medium text-zinc-500 dark:text-zinc-400 font-mono">
+              <tr>
+                <th class="py-2.5 px-4">Account</th>
+                <th class="py-2.5 px-4">Reel ID</th>
+                <th class="py-2.5 px-4">Posted</th>
+                <th class="py-2.5 px-4 text-right">Views</th>
+                <th class="py-2.5 px-4 text-right">Likes</th>
+                <th class="py-2.5 px-4 text-right">Multiplier</th>
+                <th class="py-2.5 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="outliersTableBody" class="divide-y divide-zinc-200 dark:divide-zinc-800/60 font-mono text-zinc-700 dark:text-zinc-300">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Complete Scanned Dataset Drawer -->
+      <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] overflow-hidden">
+        <button onclick="toggleAllScanned()" class="w-full px-4 py-2.5 flex items-center justify-between text-left text-xs font-mono text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+          <span>All Scanned Content (<span id="allCount">0</span> total reels)</span>
+          <span id="toggleIcon" class="text-zinc-400 dark:text-zinc-600">▼ Expand</span>
+        </button>
+        
+        <div id="allScannedWrapper" class="hidden border-t border-zinc-200 dark:border-zinc-800 overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] text-[11px] font-medium text-zinc-500 dark:text-zinc-400 font-mono">
+              <tr>
+                <th class="py-2 px-4">Account</th>
+                <th class="py-2 px-4">Reel</th>
+                <th class="py-2 px-4">Posted</th>
+                <th class="py-2 px-4 text-right">Views</th>
+                <th class="py-2 px-4 text-right">Likes</th>
+                <th class="py-2 px-4 text-right">Multiplier</th>
+              </tr>
+            <tbody id="allTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/40 font-mono text-zinc-600 dark:text-zinc-400">
+              <!-- Dynamically Populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Creator Community CTA (Always visible at the bottom) -->
+    <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left transition-colors shadow-sm dark:shadow-none">
+      <div class="space-y-1 max-w-md">
+        <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Join our Private Community</h3>
+        <p class="text-xs text-zinc-600 dark:text-zinc-400">Have questions, feedback, or want to discuss viral strategies? Connect with us and other creators in our private Instagram group.</p>
+      </div>
+      <a href="https://ig.me/j/Aba-zDJBiqiJi0HA/" target="_blank" rel="noopener noreferrer" class="h-9 px-4 rounded-md bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black text-xs font-semibold tracking-tight transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm">
+        <span>Access Group Chat</span>
+        <span class="text-xs">↗</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center text-xs font-mono text-zinc-500">
+    Reelution · Linear/Vercel Design System · Zero-Dependency Engine
+  </footer>
+
+  <!-- Script: Theme Toggle + Scraper Cluster & Outlier Logic -->
+  <script>
+    // Theme Toggle Functionality
+    function toggleTheme() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.theme = 'light';
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.theme = 'dark';
+      }
+    }
+
+    const multIn = document.getElementById('multiplierInput');
+    const multBadge = document.getElementById('multiplierBadge');
+    multIn.addEventListener('input', () => { multBadge.innerText = `${parseFloat(multIn.value).toFixed(1)}x`; });
+
+    const daysIn = document.getElementById('daysInput');
+    const daysBadge = document.getElementById('daysBadge');
+    daysIn.addEventListener('input', () => { daysBadge.innerText = `${daysIn.value}d`; });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        runScanner();
+      }
+    });
+
+    function addPreset(handle) {
+      const area = document.getElementById('competitorInput');
+      const cur = area.value.trim();
+      if (!cur.includes(handle)) {
+        area.value = cur ? `${cur}\n${handle}` : handle;
+      }
+    }
+
+    function clearInput() {
+      document.getElementById('competitorInput').value = '';
+    }
+
+    function toggleAllScanned() {
+      const w = document.getElementById('allScannedWrapper');
+      const icon = document.getElementById('toggleIcon');
+      if (w.classList.contains('hidden')) {
+        w.classList.remove('hidden');
+        icon.innerText = '▲ Collapse';
+      } else {
+        w.classList.add('hidden');
+        icon.innerText = '▼ Expand';
+      }
+    }
+
+    const API_KEYS = [
+      "5359055e19msh7cb2b6472349aebp1016d6jsn751ba41e3cb8",
+      "6e0d8d0d9cmsh8d5500175278170p1fbeefjsn7ad673a5c55f",
+      "309482ca0cmsh4c5191dee9ccf42p10cb1fjsnde4e7c779909"
+    ];
+
+    async function fetchP1(username, key, maxDays) {
+      const url = `https://instagram-scraper-api12.p.rapidapi.com/api/v1/posts/reels?id_or_username=${username}`;
+      const res = await fetch(url, { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'instagram-scraper-api12.p.rapidapi.com' } });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return parseItems(json.data || [], maxDays, r => ({
+        code: r.code,
+        views: parseInt(r.play_count || 0),
+        likes: parseInt(r.like_count || 0),
+        comments: parseInt(r.comment_count || 0),
+        takenAt: r.taken_at
+      }));
+    }
+
+    async function fetchP2(username, key, maxDays) {
+      const url = `https://instagram-public-bulk-scraper.p.rapidapi.com/v1/user_reels?username_or_id=${username}`;
+      const res = await fetch(url, { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'instagram-public-bulk-scraper.p.rapidapi.com' } });
+      if (!res.ok) return null;
+      const json = await res.json();
+      return parseItems(json.data?.items || [], maxDays, it => {
+        const m = it.media || {};
+        return {
+          code: m.code,
+          views: parseInt(m.play_count || 0),
+          likes: parseInt(m.like_count || 0),
+          comments: parseInt(m.comment_count || 0),
+          takenAt: m.taken_at
+        };
+      });
+    }
+
+    async function fetchP3(username, key, maxDays) {
+      const idUrl = `https://instagram-api-fast-reliable-data-scraper.p.rapidapi.com/user_id_by_username?username=${username}`;
+      const idRes = await fetch(idUrl, { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'instagram-api-fast-reliable-data-scraper.p.rapidapi.com' } });
+      if (!idRes.ok) return null;
+      const idJson = await idRes.json();
+      const uid = idJson.UserID || idJson.user_id;
+      if (!uid) return null;
+
+      const reelsUrl = `https://instagram-api-fast-reliable-data-scraper.p.rapidapi.com/reels?user_id=${uid}&include_feed_video=true`;
+      const reelsRes = await fetch(reelsUrl, { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'instagram-api-fast-reliable-data-scraper.p.rapidapi.com' } });
+      if (!reelsRes.ok) return null;
+      const reelsJson = await reelsRes.json();
+      return parseItems(reelsJson.data?.items || [], maxDays, it => {
+        const m = it.media || {};
+        return {
+          code: m.code,
+          views: parseInt(m.play_count || 0),
+          likes: parseInt(m.like_count || 0),
+          comments: parseInt(m.comment_count || 0),
+          takenAt: m.taken_at
+        };
+      });
+    }
+
+    function parseItems(items, maxDays, mapper) {
+      if (!items || !items.length) return null;
+      const now = Math.floor(Date.now() / 1000);
+      const maxSec = maxDays * 86400;
+      const videos = [];
+
+      for (const item of items) {
+        const r = mapper(item);
+        if (!r.code) continue;
+
+        let ageStr = "Recent";
+        if (r.takenAt) {
+          const ageSec = now - r.takenAt;
+          if (ageSec > maxSec) continue;
+          const dAgo = Math.floor(ageSec / 86400);
+          ageStr = dAgo > 0 ? `${dAgo}d ago` : 'Today';
+        }
+
+        const metricVal = r.views > 0 ? r.views : r.likes;
+        if (metricVal > 5) {
+          videos.push({
+            code: r.code,
+            url: `https://instagram.com/reel/${r.code}/`,
+            views: r.views,
+            likes: r.likes,
+            comments: r.comments,
+            age: ageStr,
+            metricVal
+          });
+        }
+      }
+      return videos.length ? videos : null;
+    }
+
+    async function fetchReelsUnified(username, maxDays) {
+      const cacheKey = `vo_cache_${username.toLowerCase()}_${maxDays}`;
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        try {
+          const p = JSON.parse(cached);
+          if (Date.now() - p.timestamp < 86400000) return p.videos;
+        } catch(e) {}
+      }
+
+      for (const key of API_KEYS) {
+        try {
+          const v1 = await fetchP1(username, key, maxDays);
+          if (v1) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v1 })); return v1; }
+        } catch(e) {}
+
+        try {
+          const v2 = await fetchP2(username, key, maxDays);
+          if (v2) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v2 })); return v2; }
+        } catch(e) {}
+
+        try {
+          const v3 = await fetchP3(username, key, maxDays);
+          if (v3) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v3 })); return v3; }
+        } catch(e) {}
+      }
+      return null;
+    }
+
+    async function runScanner() {
+      const input = document.getElementById('competitorInput').value.trim();
+      if (!input) {
+        alert("Please specify at least one handle.");
+        return;
+      }
+
+      const multiplier = parseFloat(multIn.value);
+      const maxDays = parseInt(daysIn.value);
+
+      const statusBox = document.getElementById('statusBox');
+      const statusMsg = document.getElementById('statusMsg');
+      const scanBtn = document.getElementById('scanBtn');
+      const resultsSection = document.getElementById('resultsSection');
+      const outliersTableBody = document.getElementById('outliersTableBody');
+      const allTableBody = document.getElementById('allTableBody');
+
+      scanBtn.disabled = true;
+      scanBtn.classList.add('opacity-50');
+      statusBox.classList.remove('hidden');
+      resultsSection.classList.add('hidden');
+      outliersTableBody.innerHTML = '';
+      allTableBody.innerHTML = '';
+
+      const handles = input.split('\n').map(u => u.trim().replace('@', '').replace('https://instagram.com/', '').replace('https://www.instagram.com/', '').split('/')[0].split('?')[0]).filter(Boolean);
+
+      const allOutliers = [];
+      const allScanned = [];
+      let maxMultiplierFound = 0;
+
+      for (let i = 0; i < handles.length; i++) {
+        const username = handles[i];
+        statusMsg.innerText = `Fetching @${username} across cluster (${i+1}/${handles.length})...`;
+
+        const videos = await fetchReelsUnified(username, maxDays);
+        if (!videos || videos.length < 3) continue;
+
+        const vals = videos.map(v => v.metricVal).sort((a, b) => a - b);
+        const mid = Math.floor(vals.length / 2);
+        const median = vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+
+        for (const v of videos) {
+          const ratio = median > 0 ? (v.metricVal / median) : 0;
+          if (ratio > maxMultiplierFound) maxMultiplierFound = ratio;
+
+          const rowData = {
+            creator: username,
+            url: v.url,
+            code: v.code,
+            posted: v.age,
+            views: v.views ? v.views.toLocaleString() : 'N/A',
+            likes: v.likes.toLocaleString(),
+            comments: v.comments.toLocaleString(),
+            ratio: ratio,
+            metricVal: v.metricVal,
+            median: median
+          };
+          allScanned.push(rowData);
+
+          if (v.metricVal > (median * multiplier)) {
+            allOutliers.push(rowData);
+          }
+        }
+      }
+
+      statusBox.classList.add('hidden');
+      scanBtn.disabled = false;
+      scanBtn.classList.remove('opacity-50');
+
+      document.getElementById('statAccounts').innerText = handles.length;
+      document.getElementById('statReels').innerText = allScanned.length;
+      document.getElementById('statOutliers').innerText = allOutliers.length;
+      document.getElementById('statPeak').innerText = `${maxMultiplierFound.toFixed(1)}x`;
+      document.getElementById('outlierCountBadge').innerText = allOutliers.length;
+      document.getElementById('allCount').innerText = allScanned.length;
+
+      if (allOutliers.length > 0) {
+        allOutliers.sort((a, b) => b.ratio - a.ratio);
+
+        allOutliers.forEach(out => {
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-zinc-100 dark:hover:bg-zinc-900/70 transition-colors";
+          
+          const isHighMultiplier = out.ratio >= 3.0;
+          const badgeClass = isHighMultiplier 
+            ? "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20" 
+            : "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700";
+
+          tr.innerHTML = `
+            <td class="py-2.5 px-4 font-sans font-medium text-zinc-900 dark:text-zinc-200">@${out.creator}</td>
+            <td class="py-2.5 px-4"><span class="text-zinc-500 dark:text-zinc-400 font-mono">${out.code}</span></td>
+            <td class="py-2.5 px-4 text-zinc-500 dark:text-zinc-400">${out.posted}</td>
+            <td class="py-2.5 px-4 text-right font-medium text-zinc-900 dark:text-zinc-100">${out.views}</td>
+            <td class="py-2.5 px-4 text-right text-zinc-500 dark:text-zinc-400">${out.likes}</td>
+            <td class="py-2.5 px-4 text-right">
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold ${badgeClass}">
+                ${out.ratio.toFixed(1)}x
+              </span>
+            </td>
+            <td class="py-2.5 px-4 text-right">
+              <a href="${out.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white hover:underline">
+                <span>View</span>
+                <span>↗</span>
+              </a>
+            </td>
+          `;
+          outliersTableBody.appendChild(tr);
+        });
+      } else {
+        outliersTableBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-zinc-400 dark:text-zinc-500 font-mono">No outliers exceeding ${multiplier.toFixed(1)}x threshold in the last ${maxDays} days.</td></tr>`;
+      }
+
+      allScanned.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors";
+        tr.innerHTML = `
+          <td class="py-2 px-4 font-sans text-zinc-800 dark:text-zinc-300">@${row.creator}</td>
+          <td class="py-2 px-4"><a href="${row.url}" target="_blank" class="hover:underline">${row.code}</a></td>
+          <td class="py-2 px-4">${row.posted}</td>
+          <td class="py-2 px-4 text-right text-zinc-800 dark:text-zinc-200">${row.views}</td>
+          <td class="py-2 px-4 text-right">${row.likes}</td>
+          <td class="py-2 px-4 text-right ${row.ratio >= multiplier ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-zinc-400 dark:text-zinc-500'}">${row.ratio.toFixed(1)}x</td>
+        `;
+        allTableBody.appendChild(tr);
+      });
+
+      resultsSection.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
