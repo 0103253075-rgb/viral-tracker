@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/api/deconstruct",
+      "destination": "/api/deconstruct.py"
+    },
+    {
+      "source": "/api/reels",
+      "destination": "/api/reels.py"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

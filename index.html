@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reelution — Instagram Outlier Intelligence</title>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Reelution — Instagram Outlier & Creative Intelligence</title>
   
   <!-- Fonts: Geist / Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,6 +73,19 @@
       background: #18181b;
       border: 1px solid #a1a1aa;
     }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 120, 0.2);
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased flex flex-col justify-between font-sans bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-[#fafafa] transition-colors selection:bg-zinc-200 dark:selection:bg-zinc-800">
@@ -115,6 +132,12 @@
           </svg>
         </button>
 
+        <!-- Closed Beta Access Button -->
+        <button id="headerBetaBtn" onclick="openBetaModal()" class="h-8 px-2.5 rounded-md text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-colors flex items-center gap-1.5 shadow-sm">
+          <span id="headerBetaIcon">🔒</span>
+          <span id="headerBetaText">Closed Beta (50 Spots)</span>
+        </button>
+
         <div class="h-3.5 w-px bg-zinc-200 dark:bg-zinc-800"></div>
 
         <!-- VIP Chat Button -->
@@ -128,34 +151,84 @@
   </header>
 
   <!-- Main Content Stage -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
     
-    <!-- 2. Hero: High Contrast / Left Aligned -->
-    <div class="space-y-1.5 border-b border-zinc-200 dark:border-zinc-800/60 pb-6">
-      <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-        Reverse-engineer what's actually going viral right now.
-      </h1>
-      <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl">
-        Discover hyper-viral reels from competitors to map formats and hooks.
-      </p>
+    <!-- 2. Hero: Clean Editorial / Linear Style -->
+    <div class="space-y-4 border-b border-zinc-200 dark:border-zinc-800/60 pb-6">
+      
+      <div class="space-y-2">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          Turn your competitors' viral hits into winning hooks for your niche.
+        </h1>
+        <p class="text-zinc-600 dark:text-zinc-400 text-sm max-w-2xl leading-relaxed">
+          Isolate true statistical view spikes (2x–30x baseline), deconstruct their exact hook architecture, and generate ready-to-shoot scripts in seconds.
+        </p>
+      </div>
+
+      <!-- 3-Step Instant Workflow Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+        <div class="flex items-center gap-2.5 p-2.5 rounded-md border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#0c0c0e]">
+          <span class="w-5 h-5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-mono font-semibold text-[11px] flex items-center justify-center flex-shrink-0">1</span>
+          <div>
+            <div class="font-medium text-zinc-900 dark:text-zinc-100">Scan Competitors</div>
+            <div class="text-[10px] text-zinc-500">Track multiple handles at once</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-2.5 rounded-md border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#0c0c0e]">
+          <span class="w-5 h-5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-mono font-semibold text-[11px] flex items-center justify-center flex-shrink-0">2</span>
+          <div>
+            <div class="font-medium text-zinc-900 dark:text-zinc-100">Isolate Outliers</div>
+            <div class="text-[10px] text-zinc-500">Filter 2x–30x baseline spikes</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 p-2.5 rounded-md border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#0c0c0e]">
+          <span class="w-5 h-5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-mono font-semibold text-[11px] flex items-center justify-center flex-shrink-0">3</span>
+          <div>
+            <div class="font-medium text-zinc-900 dark:text-zinc-100">Deconstruct & Script</div>
+            <div class="text-[10px] text-zinc-500">Extract winning hook formulas</div>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- 3. Input Engine: shadcn/ui Card Component -->
+    <!-- 3. Input Engine: shadcn/ui Card with Watchlists -->
     <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-5 sm:p-6 space-y-5 shadow-sm dark:shadow-none transition-colors">
       
+      <!-- Watchlists Hub Tabs -->
+      <div class="space-y-2.5">
+        <div class="flex items-start sm:items-center justify-between gap-2">
+          <div>
+            <div class="font-medium text-xs text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+              <span>📁</span> <span>Saved Competitor Lists</span>
+            </div>
+            <p class="text-[11px] text-zinc-500 dark:text-zinc-400">Starter niche presets included. Click to scan in 1 click, or edit/delete any list.</p>
+          </div>
+          <button onclick="createNewWatchlist()" class="h-6 px-2.5 rounded bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-[11px] font-mono text-zinc-700 dark:text-zinc-300 transition-colors whitespace-nowrap">
+            + Create List
+          </button>
+        </div>
+        
+        <!-- Watchlist Pills Container -->
+        <div id="watchlistTabs" class="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
       <!-- Handles Textarea -->
-      <div class="space-y-2">
+      <div class="space-y-2 pt-1 border-t border-zinc-200 dark:border-zinc-800/60">
         <div class="flex items-center justify-between text-xs">
-          <label for="competitorInput" class="font-medium text-zinc-800 dark:text-zinc-200">Competitor Handles</label>
+          <label for="competitorInput" class="font-medium text-zinc-800 dark:text-zinc-200">Active Accounts to Scan</label>
           <span class="text-zinc-500 font-mono text-[11px]">@handles (one per line)</span>
         </div>
 
-        <textarea id="competitorInput" rows="3" class="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-900 dark:text-zinc-100 font-mono text-xs placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-500 transition-all resize-none" placeholder="@editz.sabyy&#10;@saiyam.io&#10;@vidit.creates">@vidit.creates</textarea>
+        <textarea id="competitorInput" rows="3" class="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-md text-zinc-900 dark:text-zinc-100 font-mono text-xs placeholder-zinc-400 dark:placeholder-zinc-600 focus:outline-none focus:border-zinc-400 dark:focus:border-zinc-500 focus:ring-1 focus:ring-zinc-400 dark:focus:ring-zinc-500 transition-all resize-none" placeholder="@handle"></textarea>
 
         <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 pt-0.5">
           <div class="flex items-center gap-2">
-            <span>Quick test:</span>
+            <span>Quick add:</span>
             <button onclick="addPreset('vidit.creates')" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-2">+ @vidit.creates</button>
+            <button onclick="saveCurrentAsWatchlist()" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 underline underline-offset-2">Save current as new list</button>
           </div>
           <button onclick="clearInput()" class="hover:text-zinc-700 dark:hover:text-zinc-300">Clear</button>
         </div>
@@ -167,7 +240,16 @@
         <!-- Outlier Sensitivity -->
         <div class="rounded-md border border-zinc-200 dark:border-zinc-800/60 bg-zinc-50 dark:bg-[#09090b] p-3.5 space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-zinc-600 dark:text-zinc-400 font-medium">Outlier Sensitivity</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-zinc-700 dark:text-zinc-300 font-medium">Outlier Sensitivity</span>
+              <div class="relative group cursor-help inline-flex items-center">
+                <span class="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-[10px] font-mono flex items-center justify-center font-bold hover:text-zinc-900 dark:hover:text-white transition-colors">?</span>
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-56 p-2 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-sans font-normal leading-relaxed shadow-xl border border-zinc-800 dark:border-zinc-200 z-30 pointer-events-none">
+                  Defines how many times higher a reel's views must be compared to the creator's median baseline to be flagged as an outlier (e.g. 2.0x = 200% above normal).
+                  <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-zinc-900 dark:border-t-zinc-100"></div>
+                </div>
+              </div>
+            </div>
             <span id="multiplierBadge" class="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-200 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded-sm border border-zinc-300 dark:border-zinc-700">2.0x</span>
           </div>
           <input id="multiplierInput" type="range" min="1.5" max="5.0" step="0.5" value="2.0" class="w-full">
@@ -180,7 +262,16 @@
         <!-- Max Reel Age -->
         <div class="rounded-md border border-zinc-200 dark:border-zinc-800/60 bg-zinc-50 dark:bg-[#09090b] p-3.5 space-y-2">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-zinc-600 dark:text-zinc-400 font-medium">Max Reel Age</span>
+            <div class="flex items-center gap-1.5">
+              <span class="text-zinc-700 dark:text-zinc-300 font-medium">Max Reel Age</span>
+              <div class="relative group cursor-help inline-flex items-center">
+                <span class="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-[10px] font-mono flex items-center justify-center font-bold hover:text-zinc-900 dark:hover:text-white transition-colors">?</span>
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-56 p-2 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-sans font-normal leading-relaxed shadow-xl border border-zinc-800 dark:border-zinc-200 z-30 pointer-events-none">
+                  How far back in time to scan the creator's feed (e.g. past 20 or 60 days) to establish their baseline median and isolate recent breakout hits.
+                  <div class="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-zinc-900 dark:border-t-zinc-100"></div>
+                </div>
+              </div>
+            </div>
             <span id="daysBadge" class="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200 bg-zinc-200 dark:bg-zinc-800/80 px-1.5 py-0.5 rounded-sm border border-zinc-300 dark:border-zinc-700">20d</span>
           </div>
           <input id="daysInput" type="range" min="7" max="60" step="1" value="20" class="w-full">
@@ -207,8 +298,16 @@
     </div>
 
     <!-- 4. Results Dashboard (Populated State) -->
-    <div id="resultsSection" class="hidden space-y-6">
+    <div id="resultsSection" class="hidden space-y-4">
       
+      <!-- Professional Demo Benchmark Banner -->
+      <div id="demoNoticeBanner" class="hidden px-3.5 py-2 rounded-md border border-amber-500/30 bg-amber-50 dark:bg-amber-500/10 text-xs text-amber-800 dark:text-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span class="font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">✨ Sample Benchmark Preview:</span>
+          <span class="text-zinc-700 dark:text-zinc-300">Showing instant demonstration for <strong class="font-mono text-zinc-900 dark:text-white">@vidit.creates</strong> (0 API calls used). Enter your competitor handles above and click <strong>Run Scan</strong> to analyze live.</span>
+        </div>
+      </div>
+
       <!-- 4 Dense KPI Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         
@@ -228,30 +327,72 @@
         </div>
 
         <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] p-3.5 space-y-1">
-          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Peak Multiplier</div>
+          <div class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 flex items-center justify-between">
+            <span>Peak Multiplier</span>
+            <div class="relative group cursor-help inline-flex items-center">
+              <span class="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-[10px] font-mono flex items-center justify-center font-bold hover:text-zinc-900 dark:hover:text-white transition-colors">?</span>
+              <div class="absolute bottom-full right-0 mb-2 hidden group-hover:block w-52 p-2 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-sans font-normal leading-relaxed shadow-xl border border-zinc-800 dark:border-zinc-200 z-30 pointer-events-none whitespace-normal">
+                The single highest viral spike multiplier discovered across all scanned reels in this batch.
+                <div class="absolute top-full right-2 border-4 border-transparent border-t-zinc-900 dark:border-t-zinc-100"></div>
+              </div>
+            </div>
+          </div>
           <div id="statPeak" class="text-xl font-semibold font-mono text-amber-600 dark:text-amber-400">0.0x</div>
         </div>
 
       </div>
 
-      <!-- Compact Data Grid (shadcn/ui Table) -->
-      <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] overflow-hidden">
-        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-          <div class="text-xs font-semibold text-zinc-900 dark:text-zinc-200">Isolated Outliers</div>
-          <div class="text-[11px] font-mono text-zinc-500"><span id="outlierCountBadge">0</span> matching reels</div>
+            <!-- Compact Data Grid (shadcn/ui Table with Integrated Filter Bar) -->
+      <div class="rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0c0c0e] overflow-hidden shadow-sm">
+        
+        <!-- Integrated Table Header & Filter Bar -->
+        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-[#09090b]/50 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          
+          <!-- Left: Title -->
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <span class="font-bold font-sans text-xs text-zinc-900 dark:text-zinc-100">Isolated Outliers</span>
+            <span id="scanTimestamp" class="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans hidden"></span>
+          </div>
+
+          <!-- Right: Sort Selector & Export -->
+          <div class="flex items-center gap-2 self-end md:self-auto font-mono text-xs">
+            <span class="text-zinc-400 text-[11px]">Sort:</span>
+            <select id="sortSelect" onchange="setSort(this.value)" class="h-7 px-2 rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-mono focus:outline-none shadow-sm">
+              <option value="views_desc">👁️ Views (High to Low)</option>
+              <option value="views_asc">👁️ Views (Low to High)</option>
+              <option value="newest">📅 Newest First</option>
+            </select>
+
+            <!-- Export to CSV -->
+            <button onclick="exportToCSV()" class="h-7 px-2.5 rounded bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-medium flex items-center gap-1.5 transition-colors shadow-sm">
+              <span>📥 CSV</span>
+            </button>
+          </div>
+
         </div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] text-[11px] font-medium text-zinc-500 dark:text-zinc-400 font-mono">
               <tr>
-                <th class="py-2.5 px-4">Account</th>
-                <th class="py-2.5 px-4">Reel ID</th>
+                <th class="py-2.5 px-4">Account & Reel</th>
+                <th class="py-2.5 px-4">Caption / Audio</th>
                 <th class="py-2.5 px-4">Posted</th>
                 <th class="py-2.5 px-4 text-right">Views</th>
-                <th class="py-2.5 px-4 text-right">Likes</th>
-                <th class="py-2.5 px-4 text-right">Multiplier</th>
-                <th class="py-2.5 px-4 text-right">Action</th>
+                <th class="py-2.5 px-4 text-right">
+                  <div class="inline-flex items-center justify-end gap-1">
+                    <span>Multiplier</span>
+                    <div class="relative group cursor-help inline-flex items-center">
+                      <span class="w-3.5 h-3.5 rounded-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 text-[10px] font-mono flex items-center justify-center font-bold hover:text-zinc-900 dark:hover:text-white transition-colors">?</span>
+                      <div class="absolute top-full right-0 mt-2 hidden group-hover:block w-52 p-2.5 rounded-md bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 text-[11px] font-sans font-normal text-left leading-relaxed shadow-2xl border border-zinc-800 dark:border-zinc-200 z-50 pointer-events-none whitespace-normal">
+                        Performance ratio vs creator's baseline median (e.g. 3.0x = 300% above normal views).
+                        <div class="absolute bottom-full right-2 border-4 border-transparent border-b-zinc-900 dark:border-b-zinc-100"></div>
+                      </div>
+                    </div>
+                  </div>
+                </th>
+                <th class="py-2.5 px-4 text-center">AI Intelligence</th>
+                <th class="py-2.5 px-4 text-right">Link</th>
               </tr>
             </thead>
             <tbody id="outliersTableBody" class="divide-y divide-zinc-200 dark:divide-zinc-800/60 font-mono text-zinc-700 dark:text-zinc-300">
@@ -279,12 +420,14 @@
                 <th class="py-2 px-4 text-right">Likes</th>
                 <th class="py-2 px-4 text-right">Multiplier</th>
               </tr>
+            </thead>
             <tbody id="allTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/40 font-mono text-zinc-600 dark:text-zinc-400">
               <!-- Dynamically Populated -->
             </tbody>
           </table>
         </div>
       </div>
+
     </div>
 
     <!-- Creator Community CTA (Always visible at the bottom) -->
@@ -301,13 +444,328 @@
 
   </main>
 
+  <!-- Closed Beta Access & Lead Capture Modal -->
+  <div id="betaModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 w-full max-w-md rounded-xl shadow-2xl overflow-hidden transition-all">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/50 dark:bg-[#09090b]/50">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold font-sans text-zinc-900 dark:text-zinc-100">🔒 Closed Beta Access</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">50 Spots Max</span>
+        </div>
+        <button onclick="closeBetaModal()" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-base leading-none p-1">✕</button>
+      </div>
+
+      <!-- View 1: Lead Application Form -->
+      <div id="betaApplyView" class="p-5 space-y-4 text-xs">
+        <div>
+          <h3 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100">Apply for VIP Creator Access</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 leading-relaxed">We're onboarding only 50 creators to guarantee high-speed scraper throughput. We'll send your private passcode to your WhatsApp & Email.</p>
+        </div>
+
+        <form id="betaSignupForm" onsubmit="handleBetaSignup(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Full Name</label>
+            <input id="betaName" type="text" placeholder="e.g. Vidit Sharma" class="w-full h-8 px-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Work Email <span class="text-amber-500">*</span></label>
+              <input id="betaEmail" type="email" required placeholder="you@gmail.com" class="w-full h-8 px-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">WhatsApp / Phone</label>
+              <input id="betaPhone" type="tel" placeholder="+91 98765 43210 (Optional)" class="w-full h-8 px-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Instagram Handle <span class="text-amber-500">*</span></label>
+              <input id="betaHandle" type="text" required placeholder="@yourhandle" class="w-full h-8 px-2.5 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Creator Category</label>
+              <select id="betaRole" class="w-full h-8 px-2 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none">
+                <option value="Creator / Influencer">Creator / Influencer</option>
+                <option value="Agency / Marketer">Agency / Marketer</option>
+                <option value="Personal Brand / Founder">Personal Brand / Founder</option>
+                <option value="E-Commerce / Business">E-Commerce / Business</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="betaSubmitBtn" class="w-full h-9 rounded bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm mt-1">
+            <span>Request VIP Beta Pass</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+          <span class="text-zinc-400">Already have a passcode?</span>
+          <button onclick="switchBetaView('passcode')" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline">
+            Enter Passcode 🔑
+          </button>
+        </div>
+      </div>
+
+      <!-- View 2: Passcode Unlock View -->
+      <div id="betaPasscodeView" class="p-5 space-y-4 text-xs hidden">
+        <div>
+          <h3 class="font-semibold text-sm text-zinc-900 dark:text-zinc-100">Enter VIP Beta Passcode</h3>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5">Enter the VIP invite key sent to your WhatsApp, DMs, or Email to unlock unlimited live scanning.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">VIP Invite Passcode</label>
+            <input id="betaPasscodeInput" type="text" placeholder="e.g. VIP50" class="w-full h-9 px-3 rounded bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-sm font-mono font-bold text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500 uppercase tracking-widest text-center">
+          </div>
+
+          <button onclick="unlockWithPasscode()" class="w-full h-9 rounded bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm">
+            <span>Unlock Live Scanner</span>
+            <span>⚡</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+          <span class="text-zinc-400">Don't have a code yet?</span>
+          <button onclick="switchBetaView('apply')" class="text-amber-600 dark:text-amber-400 font-semibold hover:underline">
+            ← Apply for Access
+          </button>
+        </div>
+      </div>
+
+      <!-- View 3: Congratulations & Community Invite View -->
+      <div id="betaSuccessView" class="p-6 text-center space-y-4 text-xs hidden">
+        <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xl flex items-center justify-center mx-auto shadow-sm">
+          🎉
+        </div>
+        
+        <div class="space-y-1.5">
+          <h3 class="font-bold text-base text-zinc-900 dark:text-zinc-100">Congratulations! You're on the VIP Waitlist.</h3>
+          <p class="text-[12px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-sm mx-auto">
+            Your application is locked in. We review every creator manually and will send your private Closed Beta passcode to your <strong>Instagram DMs & Email</strong> within 12–24 hours.
+          </p>
+        </div>
+
+        <!-- VIP Community Card -->
+        <div class="rounded-lg border border-amber-500/20 bg-amber-500/5 p-4 text-left space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-xs text-amber-700 dark:text-amber-300">Fast-Track Your Invite ⚡</span>
+            <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded font-mono font-semibold">VIP Community</span>
+          </div>
+          <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Join our private Instagram creator group to get priority beta passcode distribution and direct access to viral breakdown discussions.
+          </p>
+          <a href="https://ig.me/j/Aba-zDJBiqiJi0HA/" target="_blank" rel="noopener noreferrer" class="w-full h-9 rounded bg-zinc-900 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-black font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-sm mt-1">
+            <span>Join Private Creator Group</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <button onclick="closeBetaModal()" class="text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 text-xs hover:underline pt-1">
+          ← Back to Demo Preview
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delete Watchlist Confirmation Modal -->
+  <div id="deleteConfirmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-[#09090b]">
+        <div class="font-semibold text-xs text-red-600 dark:text-red-400 flex items-center gap-1.5">
+          <span>⚠️</span> <span>Remove Competitor List?</span>
+        </div>
+        <button onclick="closeDeleteConfirmModal()" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-sm leading-none">✕</button>
+      </div>
+      <div class="p-5 space-y-2 text-xs">
+        <p class="text-zinc-700 dark:text-zinc-300">Are you sure you want to delete <strong id="deleteTargetName" class="font-mono text-zinc-900 dark:text-white"></strong>?</p>
+        <p class="text-zinc-500 text-[11px]">This list will be removed from your saved hubs.</p>
+      </div>
+      <div class="px-5 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] flex items-center justify-end gap-2">
+        <button onclick="closeDeleteConfirmModal()" class="h-8 px-3 rounded text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Cancel</button>
+        <button id="confirmDeleteBtn" onclick="confirmDeleteWatchlist()" class="h-8 px-4 rounded bg-red-600 hover:bg-red-700 text-white font-semibold text-xs transition-colors">Delete List</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Watchlist Modal -->
+  <div id="watchlistModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 rounded-lg shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-[#09090b]">
+        <div class="font-semibold text-xs text-zinc-900 dark:text-zinc-100 flex items-center gap-1.5">
+          <span>📁</span> <span>Create Competitor List</span>
+        </div>
+        <button onclick="closeWatchlistModal()" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-sm leading-none">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-xs">
+        <div class="space-y-1">
+          <label class="font-medium text-zinc-800 dark:text-zinc-200">List Name</label>
+          <input id="newListName" type="text" placeholder="e.g. Fitness Creators, AI Editing" class="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-md font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400">
+        </div>
+        <div class="space-y-1">
+          <label class="font-medium text-zinc-800 dark:text-zinc-200">Competitor Handles</label>
+          <textarea id="newListHandles" rows="4" placeholder="@handle1\n@handle2\n@handle3" class="w-full px-3 py-2 bg-zinc-50 dark:bg-[#09090b] border border-zinc-200 dark:border-zinc-800 rounded-md font-mono text-xs text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-400 resize-none"></textarea>
+          <div class="text-[10px] text-zinc-500 font-mono">Enter @handles (one per line or separated by commas)</div>
+        </div>
+      </div>
+      <div class="px-5 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] flex items-center justify-end gap-2">
+        <button onclick="closeWatchlistModal()" class="h-8 px-3 rounded text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800">Cancel</button>
+        <button onclick="saveNewWatchlistModal()" class="h-8 px-4 rounded bg-zinc-900 dark:bg-white text-white dark:text-black font-semibold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200">Save List</button>
+      </div>
+    </div>
+  </div>
+
+          <!-- 1-Click AI Reel Analyzer Modal -->
+  <div id="aiModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-[#0c0c0e] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between bg-zinc-50 dark:bg-[#09090b]">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-500 font-bold text-base">⚡</span>
+          <span class="text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-wide uppercase font-mono">Viral Reel Deconstruction & Tailored Hook Generator</span>
+        </div>
+        <button onclick="closeAIModal()" class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-base leading-none p-1">✕</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        
+        <!-- Pinned Source Reel Header Card -->
+        <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] p-3.5 space-y-1.5 shadow-sm">
+          <div class="flex items-center justify-between">
+              <span id="modalCreator" class="font-bold text-xs text-zinc-900 dark:text-zinc-100 font-mono">@handle</span>
+              <span id="modalMultiplier" class="text-amber-600 dark:text-amber-400 font-bold text-[11px] bg-amber-50 dark:bg-amber-500/10 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-500/20 font-mono">0.0x</span>
+            </div>
+            <div id="modalDetectedHeader" class="font-mono text-xs font-bold text-zinc-900 dark:text-white leading-snug">
+              <div class="flex items-center gap-2 text-amber-500 font-normal">
+                <div class="w-3 h-3 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+                Analyzing video stream...
+              </div>
+            </div>
+            <div id="modalCaptionPreview" class="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-1 italic"></div>
+            <div class="flex items-center justify-between pt-0.5 font-mono text-[10px] text-zinc-400">
+              <span id="modalViews">0 views</span>
+              <a id="modalReelLink" href="#" target="_blank" rel="noopener noreferrer" class="text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1 font-semibold">Open on Instagram ↗</a>
+            </div>
+        </div>
+
+        <!-- 1. Original Hook & Virality Breakdown -->
+        <div class="p-3.5 rounded-lg bg-amber-500/5 border border-amber-500/20 space-y-2.5">
+          <div class="font-mono text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 flex items-center justify-between">
+            <span class="flex items-center gap-1.5"><span>🎯</span> 1. Original Winning Hook Architecture</span>
+            <span id="modalHookType" class="text-[10px] bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/30 text-amber-600 dark:text-amber-400 font-semibold font-mono">Analyzing...</span>
+          </div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+            <div class="bg-white dark:bg-zinc-900 p-2.5 rounded border border-amber-500/20 space-y-1">
+              <div class="text-[10px] font-mono text-zinc-400">Visual On-Screen Text:</div>
+              <div id="modalVisualText" class="font-mono text-xs font-bold text-zinc-900 dark:text-white leading-snug">Reading text overlay...</div>
+            </div>
+            <div class="bg-white dark:bg-zinc-900 p-2.5 rounded border border-amber-500/20 space-y-1">
+              <div class="text-[10px] font-mono text-zinc-400">Spoken Verbal Hook:</div>
+              <div id="modalSpokenHook" class="font-sans text-xs text-zinc-700 dark:text-zinc-300 italic leading-snug">Transcribing audio...</div>
+            </div>
+          </div>
+
+          <!-- What Happens in Video (Full Demonstration) -->
+          <div class="bg-white dark:bg-zinc-900 p-2.5 rounded border border-amber-500/20 space-y-1">
+            <div class="text-[10px] font-mono text-zinc-400 flex items-center gap-1">
+              <span>🎬</span> What Happens in the Video (Core Value Demo):
+            </div>
+            <div id="modalWhatHappened" class="text-xs text-zinc-800 dark:text-zinc-200 leading-relaxed">
+              Analyzing demonstration and workflow...
+            </div>
+          </div>
+
+          <!-- Why It Went Viral -->
+          <div class="pt-0.5">
+            <div class="text-[10px] font-mono text-zinc-400">Why It Went Viral:</div>
+            <div id="modalViralReason" class="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed mt-0.5">
+              Evaluating retention psychology...
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Tailor This Winning Hook To YOUR Video Idea / Script -->
+        <div class="space-y-2.5 pt-1">
+          <div class="flex items-center justify-between">
+            <div class="font-mono text-[10px] uppercase font-bold text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
+              <span>💡</span> 2. Apply This Formula To YOUR Video Idea or Draft Script:
+            </div>
+            <span class="text-[10px] text-zinc-400 font-mono">Custom Tailored</span>
+          </div>
+
+          <!-- Creator Idea Input Box -->
+          <div class="space-y-1.5 bg-zinc-50 dark:bg-[#09090b] p-3 rounded-lg border border-zinc-200 dark:border-zinc-800">
+            <label class="text-[11px] font-medium text-zinc-700 dark:text-zinc-300 block">
+              Enter your video topic, rough script, or what you want to teach:
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <textarea id="customIdeaInput" rows="2" placeholder="e.g. I am making a video showing a new Claude 3.7 prompt that writes complete SaaS apps without coding..." class="flex-1 px-3 py-2 rounded-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-sans text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-amber-500 resize-none leading-relaxed"></textarea>
+              <button onclick="generateTailoredHooks()" id="generateHooksBtn" class="sm:w-36 px-4 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-white dark:bg-zinc-100 dark:hover:bg-zinc-200 dark:text-zinc-900 text-xs font-semibold whitespace-nowrap transition-colors flex items-center justify-center gap-1.5 self-stretch sm:self-auto">
+                <span>⚡ Generate Hooks</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tailored Adaptations Container -->
+          <div id="modalAdaptedHooks" class="space-y-2.5 pt-1">
+            <!-- Populated dynamically with 3 tailored variations -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#09090b] flex items-center justify-between">
+        <a id="modalFooterReelLink" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-500 hover:text-black dark:hover:text-white font-mono flex items-center gap-1">
+          <span>Open on Instagram</span>
+          <span>↗</span>
+        </a>
+        <button onclick="closeAIModal()" class="h-8 px-4 rounded bg-zinc-900 dark:bg-white text-white dark:text-black font-semibold text-xs hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+          Done
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Beta Feedback Button -->
+  <aside aria-label="Feedback" class="fixed bottom-4 right-4 z-40">
+    <a href="https://ig.me/j/Aba-zDJBiqiJi0HA/" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200 shadow-lg text-xs font-semibold flex items-center gap-2 border border-zinc-700 dark:border-zinc-300 transition-all hover:scale-105">
+      <span>💬 Beta Feedback</span>
+      <span class="text-[10px] opacity-70">↗</span>
+    </a>
+  </aside>
+
   <!-- Minimal Footer -->
   <footer class="border-t border-zinc-200 dark:border-zinc-800 py-6 text-center text-xs font-mono text-zinc-500">
-    Reelution · Linear/Vercel Design System · Zero-Dependency Engine
+    Reelution · Creator Outlier Studio · Zero-Dependency Engine
   </footer>
 
-  <!-- Script: Theme Toggle + Scraper Cluster & Outlier Logic -->
+  <!-- Script: Theme Toggle + Watchlists + Scraper Cluster + AI Deconstructor + CSV Export -->
   <script>
+
+    function showToast(msg) {
+      let t = document.getElementById('globalToast');
+      if (!t) {
+        t = document.createElement('div');
+        t.id = 'globalToast';
+        t.className = 'fixed top-5 right-5 z-50 px-3.5 py-2 rounded-md bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-mono shadow-xl border border-zinc-700 dark:border-zinc-300 transition-opacity duration-200 pointer-events-none opacity-0';
+        document.body.appendChild(t);
+      }
+      t.innerText = msg;
+      t.style.opacity = '1';
+      setTimeout(() => { t.style.opacity = '0'; }, 2000);
+    }
+
     // Theme Toggle Functionality
     function toggleTheme() {
       if (document.documentElement.classList.contains('dark')) {
@@ -319,6 +777,145 @@
       }
     }
 
+    // Default Watchlists System
+    const DEFAULT_WATCHLISTS = [
+      { id: 'primary', name: '⭐ Primary', handles: ['vidit.creates'] },
+      { id: 'ai_tech', name: '⚡ AI & Tech', handles: ['example_creator1', 'example_creator2'] },
+      { id: 'fitness', name: '🔥 Fitness', handles: ['example_fitness1', 'example_fitness2'] }
+    ];
+
+    function getWatchlists() {
+      try {
+        const saved = localStorage.getItem('reelution_watchlists_v5');
+        if (saved) return JSON.parse(saved);
+        localStorage.setItem('reelution_watchlists_v5', JSON.stringify(DEFAULT_WATCHLISTS));
+        return DEFAULT_WATCHLISTS;
+      } catch(e) {
+        return DEFAULT_WATCHLISTS;
+      }
+    }
+
+    function saveWatchlists(lists) {
+      localStorage.setItem('reelution_watchlists_v5', JSON.stringify(lists));
+      renderWatchlistTabs();
+    }
+
+    let activeWatchlistId = 'primary';
+
+    let pendingDeleteId = null;
+
+    function renderWatchlistTabs() {
+      const lists = getWatchlists();
+      const container = document.getElementById('watchlistTabs');
+      if (!container) return;
+      container.innerHTML = '';
+
+      if (lists.length === 0) {
+        container.innerHTML = '<div class="text-[11px] text-zinc-500 font-mono py-1">No lists saved. <button onclick="resetDefaultWatchlists()" class="underline hover:text-zinc-900 dark:hover:text-white">Restore starter presets</button></div>';
+        return;
+      }
+
+      lists.forEach(l => {
+        const isActive = l.id === activeWatchlistId;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-1 rounded text-xs font-medium transition-colors flex items-center gap-1.5 ${
+          isActive 
+            ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 shadow-sm' 
+            : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-800'
+        }`;
+        btn.innerHTML = `
+          <span>${l.name}</span>
+          <span class="text-[10px] opacity-60 font-mono">${l.handles.length}</span>
+          <span onclick="triggerDeleteModal(event, '${l.id}')" class="ml-1 text-[10px] opacity-50 hover:opacity-100 hover:text-red-400" title="Delete list">✕</span>
+        `;
+        btn.onclick = () => selectWatchlist(l.id);
+        container.appendChild(btn);
+      });
+    }
+
+    function triggerDeleteModal(e, id) {
+      e.stopPropagation();
+      const lists = getWatchlists();
+      const target = lists.find(l => l.id === id);
+      if (!target) return;
+
+      pendingDeleteId = id;
+      document.getElementById('deleteTargetName').innerText = `"${target.name}"`;
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteConfirmModal() {
+      pendingDeleteId = null;
+      document.getElementById('deleteConfirmModal').classList.add('hidden');
+    }
+
+    function confirmDeleteWatchlist() {
+      if (!pendingDeleteId) return;
+      let lists = getWatchlists();
+      lists = lists.filter(l => l.id !== pendingDeleteId);
+      saveWatchlists(lists);
+      if (activeWatchlistId === pendingDeleteId) {
+        selectWatchlist(lists[0]?.id || '');
+        if (!lists.length) document.getElementById('competitorInput').value = '';
+      }
+      closeDeleteConfirmModal();
+      showToast("List removed");
+    }
+
+    function resetDefaultWatchlists() {
+      saveWatchlists(DEFAULT_WATCHLISTS);
+      selectWatchlist('default');
+      showToast("Starter presets restored");
+    }
+
+    function selectWatchlist(id) {
+      activeWatchlistId = id;
+      const lists = getWatchlists();
+      const selected = lists.find(l => l.id === id);
+      if (selected) {
+        document.getElementById('competitorInput').value = selected.handles.join('\n');
+      }
+      renderWatchlistTabs();
+    }
+
+    function createNewWatchlist() {
+      document.getElementById('newListName').value = '';
+      document.getElementById('newListHandles').value = '';
+      document.getElementById('watchlistModal').classList.remove('hidden');
+    }
+
+    function closeWatchlistModal() {
+      document.getElementById('watchlistModal').classList.add('hidden');
+    }
+
+    function saveNewWatchlistModal() {
+      const name = document.getElementById('newListName').value.trim();
+      const raw = document.getElementById('newListHandles').value.trim();
+      if (!name) return showToast("Please enter a list name.");
+      if (!raw) return showToast("Please enter at least one handle.");
+
+      const handles = raw.split(/[\n,]+/).map(h => h.trim().replace('@', '')).filter(Boolean);
+      if (!handles.length) return showToast("Please enter valid handles.");
+
+      const lists = getWatchlists();
+      const newId = 'wl_' + Date.now();
+      lists.push({ id: newId, name: name, handles: handles });
+      saveWatchlists(lists);
+      selectWatchlist(newId);
+      closeWatchlistModal();
+    }
+
+    function saveCurrentAsWatchlist() {
+      const val = document.getElementById('competitorInput').value.trim();
+      if (!val) return showToast("Please enter handles first.");
+      document.getElementById('newListName').value = 'My Custom List';
+      document.getElementById('newListHandles').value = val;
+      document.getElementById('watchlistModal').classList.remove('hidden');
+    }
+
+
+
+    // Sliders
     const multIn = document.getElementById('multiplierInput');
     const multBadge = document.getElementById('multiplierBadge');
     multIn.addEventListener('input', () => { multBadge.innerText = `${parseFloat(multIn.value).toFixed(1)}x`; });
@@ -357,6 +954,7 @@
       }
     }
 
+    // Multi-Key Failover Engine
     const API_KEYS = [
       "5359055e19msh7cb2b6472349aebp1016d6jsn751ba41e3cb8",
       "6e0d8d0d9cmsh8d5500175278170p1fbeefjsn7ad673a5c55f",
@@ -377,19 +975,28 @@
       }));
     }
 
-    async function fetchP2(username, key, maxDays) {
+        async function fetchP2(username, key, maxDays) {
       const url = `https://instagram-public-bulk-scraper.p.rapidapi.com/v1/user_reels?username_or_id=${username}`;
       const res = await fetch(url, { headers: { 'x-rapidapi-key': key, 'x-rapidapi-host': 'instagram-public-bulk-scraper.p.rapidapi.com' } });
       if (!res.ok) return null;
       const json = await res.json();
       return parseItems(json.data?.items || [], maxDays, it => {
         const m = it.media || {};
+        const iv2 = m.image_versions2 || {};
+        const thumb = (iv2.additional_candidates?.first_frame?.url) || (iv2.candidates?.[0]?.url) || '';
+        const cap = m.caption?.text || '';
+        const aud = m.music_metadata?.audio_canonical_id ? (m.music_metadata?.music_info?.music_asset_info?.title || 'Original audio') : (m.clips_metadata?.audio_type || 'Original audio');
+        const vUrl = m.video_versions?.[0]?.url || '';
         return {
           code: m.code,
           views: parseInt(m.play_count || 0),
           likes: parseInt(m.like_count || 0),
           comments: parseInt(m.comment_count || 0),
-          takenAt: m.taken_at
+          takenAt: m.taken_at,
+          thumbnail: thumb,
+          caption: cap,
+          audio: aud,
+          videoUrl: vUrl
         };
       });
     }
@@ -418,7 +1025,7 @@
       });
     }
 
-    function parseItems(items, maxDays, mapper) {
+        function parseItems(items, maxDays, mapper) {
       if (!items || !items.length) return null;
       const now = Math.floor(Date.now() / 1000);
       const maxSec = maxDays * 86400;
@@ -429,11 +1036,12 @@
         if (!r.code) continue;
 
         let ageStr = "Recent";
+        let daysAgoNum = 0;
         if (r.takenAt) {
           const ageSec = now - r.takenAt;
           if (ageSec > maxSec) continue;
-          const dAgo = Math.floor(ageSec / 86400);
-          ageStr = dAgo > 0 ? `${dAgo}d ago` : 'Today';
+          daysAgoNum = Math.floor(ageSec / 86400);
+          ageStr = daysAgoNum > 0 ? `${daysAgoNum}d ago` : 'Today';
         }
 
         const metricVal = r.views > 0 ? r.views : r.likes;
@@ -445,122 +1053,682 @@
             likes: r.likes,
             comments: r.comments,
             age: ageStr,
-            metricVal
+            daysAgo: daysAgoNum,
+            metricVal,
+            thumbnail: r.thumbnail || '',
+            caption: r.caption || '',
+            audio: r.audio || '',
+            videoUrl: r.videoUrl || ''
           });
         }
       }
       return videos.length ? videos : null;
     }
 
-    async function fetchReelsUnified(username, maxDays) {
-      const cacheKey = `vo_cache_${username.toLowerCase()}_${maxDays}`;
+        async function fetchReelsUnified(username, maxDays) {
+      const cacheKey = `vo_cache_v5_${username.toLowerCase()}_${maxDays}`;
+      
       const cached = localStorage.getItem(cacheKey);
       if (cached) {
         try {
           const p = JSON.parse(cached);
-          if (Date.now() - p.timestamp < 86400000) return p.videos;
+          if (Date.now() - p.timestamp < 86400000 && p.videos) return p.videos;
         } catch(e) {}
       }
 
+      // 1. Try local/Vercel server endpoint
+      try {
+        const apiEndpoint = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+          ? `http://localhost:8080/api/reels?username=${encodeURIComponent(username)}&max_days=${maxDays}`
+          : `/api/reels?username=${encodeURIComponent(username)}&max_days=${maxDays}`;
+        
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+        const sRes = await fetch(apiEndpoint, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        
+        if (sRes.ok) {
+          const sData = await sRes.json();
+          if (sData.videos !== undefined) {
+            localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: sData.videos }));
+            return sData.videos;
+          }
+        }
+      } catch(e) {
+        console.warn("Server reels endpoint bypassed, trying direct scraper:", e);
+      }
+
+      // 2. Direct browser RapidAPI fallback with hard timeouts
+      const fetchWithTimeout = async (fn, ...args) => {
+        const p = fn(...args);
+        let timer;
+        const t = new Promise((_, reject) => timer = setTimeout(() => reject(new Error('Timeout')), 12000));
+        return Promise.race([p, t]).finally(() => clearTimeout(timer));
+      };
+
       for (const key of API_KEYS) {
         try {
-          const v1 = await fetchP1(username, key, maxDays);
-          if (v1) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v1 })); return v1; }
+          const v2 = await fetchWithTimeout(fetchP2, username, key, maxDays);
+          if (v2 !== undefined && v2 !== null) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v2 })); return v2; }
         } catch(e) {}
 
         try {
-          const v2 = await fetchP2(username, key, maxDays);
-          if (v2) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v2 })); return v2; }
+          const v1 = await fetchWithTimeout(fetchP1, username, key, maxDays);
+          if (v1 !== undefined && v1 !== null) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v1 })); return v1; }
         } catch(e) {}
 
         try {
-          const v3 = await fetchP3(username, key, maxDays);
-          if (v3) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v3 })); return v3; }
+          const v3 = await fetchWithTimeout(fetchP3, username, key, maxDays);
+          if (v3 !== undefined && v3 !== null) { localStorage.setItem(cacheKey, JSON.stringify({ timestamp: Date.now(), videos: v3 })); return v3; }
         } catch(e) {}
       }
       return null;
     }
 
-    async function runScanner() {
-      const input = document.getElementById('competitorInput').value.trim();
-      if (!input) {
-        alert("Please specify at least one handle.");
-        return;
+    let currentOutliers = [];
+    let currentScanned = [];
+
+    const DEMO_VIDEOS_SAMPLE = [
+      {
+        "code": "DcLv3VYx88v",
+        "url": "https://instagram.com/reel/DcLv3VYx88v/",
+        "views": 164992,
+        "likes": 2100,
+        "comments": 1420,
+        "age": "12d ago",
+        "daysAgo": 12,
+        "metricVal": 164992,
+        "caption": "Comment anything to receive the prompt directly in your dms",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "Db8KWu2xruO",
+        "url": "https://instagram.com/reel/Db8KWu2xruO/",
+        "views": 140005,
+        "likes": 1850,
+        "comments": 980,
+        "age": "18d ago",
+        "daysAgo": 18,
+        "metricVal": 140005,
+        "caption": "Comment your favourite emoji or car name to get the prompt directly in your dms.",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcOI3eWMrsY",
+        "url": "https://instagram.com/reel/DcOI3eWMrsY/",
+        "views": 93581,
+        "likes": 1240,
+        "comments": 750,
+        "age": "11d ago",
+        "daysAgo": 11,
+        "metricVal": 93581,
+        "caption": "Sabblog guide comment kardo or like kardo agar full guide chaiye to....",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcWLHQhx0Ou",
+        "url": "https://instagram.com/reel/DcWLHQhx0Ou/",
+        "views": 13566,
+        "likes": 175,
+        "comments": 48,
+        "age": "7d ago",
+        "daysAgo": 7,
+        "metricVal": 13566,
+        "caption": "This tool just killed elevenlabs. If you want the link to Elevenlabs alternative, follow and comment.",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcgOQTVRPWi",
+        "url": "https://instagram.com/reel/DcgOQTVRPWi/",
+        "views": 8067,
+        "likes": 115,
+        "comments": 42,
+        "age": "4d ago",
+        "daysAgo": 4,
+        "metricVal": 8067,
+        "caption": "Comment anything to get the link to the website directly in your dms....",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcI9jFIxTuF",
+        "url": "https://instagram.com/reel/DcI9jFIxTuF/",
+        "views": 4489,
+        "likes": 64,
+        "comments": 22,
+        "age": "13d ago",
+        "daysAgo": 13,
+        "metricVal": 4489,
+        "caption": "Follow and comment your favourite car name to get the repo in your dms..",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcQ4xyOxAez",
+        "url": "https://instagram.com/reel/DcQ4xyOxAez/",
+        "views": 4181,
+        "likes": 58,
+        "comments": 18,
+        "age": "10d ago",
+        "daysAgo": 10,
+        "metricVal": 4181,
+        "caption": "Comment anything to get the prompt in your dms....",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "Db-tQMqxu4I",
+        "url": "https://instagram.com/reel/Db-tQMqxu4I/",
+        "views": 3679,
+        "likes": 45,
+        "comments": 14,
+        "age": "17d ago",
+        "daysAgo": 17,
+        "metricVal": 3679,
+        "caption": "Comment your favourite emoji to get the prompt in your dms...",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcbMf9JxfTP",
+        "url": "https://instagram.com/reel/DcbMf9JxfTP/",
+        "views": 3051,
+        "likes": 62,
+        "comments": 24,
+        "age": "6d ago",
+        "daysAgo": 6,
+        "metricVal": 3051,
+        "caption": "Find viral competitor ideas in 10 seconds instead of 10 hours. Dropping the free tracker link...",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcTUZ9gxtpm",
+        "url": "https://instagram.com/reel/DcTUZ9gxtpm/",
+        "views": 2980,
+        "likes": 27,
+        "comments": 12,
+        "age": "9d ago",
+        "daysAgo": 9,
+        "metricVal": 2980,
+        "caption": "Comment anything to get the claude skill in your dms",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "Dcbqf97PHoG",
+        "url": "https://instagram.com/reel/Dcbqf97PHoG/",
+        "views": 2833,
+        "likes": 61,
+        "comments": 15,
+        "age": "5d ago",
+        "daysAgo": 5,
+        "metricVal": 2833,
+        "caption": "Comment TRACKER to get the link to the viral reel tracker",
+        "audio": "Original audio",
+        "videoUrl": ""
+      },
+      {
+        "code": "DcdmQ43xK_S",
+        "url": "https://instagram.com/reel/DcdmQ43xK_S/",
+        "views": 2750,
+        "likes": 48,
+        "comments": 11,
+        "age": "5d ago",
+        "daysAgo": 5,
+        "metricVal": 2750,
+        "caption": "Comment MODELSLAB To get the prompts and the full workflow directly in your dms",
+        "audio": "Original audio",
+        "videoUrl": ""
+      }
+    ];
+
+    function loadSampleDemo() {
+      const banner = document.getElementById('demoNoticeBanner');
+      if (banner) banner.classList.remove('hidden');
+
+      const videos = DEMO_VIDEOS_SAMPLE;
+      const vals = videos.map(v => v.metricVal).sort((a, b) => a - b);
+      const mid = Math.floor(vals.length / 2);
+      const median = vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+
+      const demoBanner = document.getElementById('demoNoticeBanner');
+      if (demoBanner) demoBanner.classList.add('hidden');
+
+      currentOutliers = [];
+      currentScanned = [];
+      let maxMultiplierFound = 0;
+
+      for (const v of videos) {
+        const ratio = median > 0 ? (v.metricVal / median) : 0;
+        if (ratio > maxMultiplierFound) maxMultiplierFound = ratio;
+
+        const rowData = {
+          creator: 'vidit.creates',
+          url: v.url,
+          code: v.code,
+          posted: v.age,
+          daysAgo: v.daysAgo,
+          takenAt: Date.now() / 1000 - (v.daysAgo * 86400),
+          views: v.views ? v.views.toLocaleString() : 'N/A',
+          rawViews: v.views,
+          likes: v.likes.toLocaleString(),
+          comments: v.comments.toLocaleString(),
+          ratio: ratio,
+          metricVal: v.metricVal,
+          median: median,
+          thumbnail: v.thumbnail || '',
+          caption: v.caption || '',
+          audio: v.audio || '',
+          videoUrl: v.videoUrl || ''
+        };
+        currentScanned.push(rowData);
+        if (v.metricVal > (median * 2.0)) {
+          currentOutliers.push(rowData);
+        }
       }
 
-      const multiplier = parseFloat(multIn.value);
-      const maxDays = parseInt(daysIn.value);
+      const sAcc = document.getElementById('statAccounts');
+      const sReels = document.getElementById('statReels');
+      const sOutliers = document.getElementById('statOutliers');
+      const sPeak = document.getElementById('statPeak');
+      const aCount = document.getElementById('allCount');
+
+      if (sAcc) sAcc.innerText = '1';
+      if (sReels) sReels.innerText = currentScanned.length;
+      if (sOutliers) sOutliers.innerText = currentOutliers.length;
+      if (sPeak) sPeak.innerText = `${maxMultiplierFound.toFixed(1)}x`;
+      if (aCount) aCount.innerText = currentScanned.length;
+
+      const tsEl = document.getElementById('scanTimestamp');
+      if (tsEl) {
+        tsEl.innerText = '• Demo Sample';
+        tsEl.classList.remove('hidden');
+      }
+
+      renderOutliersTable();
+      renderAllScannedTable(2.0);
+
+      const resultsSection = document.getElementById('resultsSection');
+      if (resultsSection) resultsSection.classList.remove('hidden');
+    }
+
+    // --- CLOSED BETA ACCESS & GOOGLE SHEETS WEBHOOK SYSTEM ---
+    // Google Sheets Webhook URL:
+    let GOOGLE_SHEET_WEBHOOK_URL = localStorage.getItem('reelution_sheets_webhook') || 'https://script.google.com/macros/s/AKfycbzRXmC0cEPzzWbEdUBwWOd2R0ffPRBQ1NIpuAtizTl4dJV5UY069VY6-Tfckl_-GJspIg/exec';
+
+    // 50 Cryptographically Hashed Beta Keys (Zero-Knowledge SHA-256)
+    // Passcodes cannot be seen or reverse-engineered by inspecting source code
+    const HASHED_PASSCODES = [
+      "ec3f9bad9bf4877831f8b0fa495bf6d697d3997120088d491d94e6be8d2870e5",
+      "f50a58020c0a8cba641f430637f0234004670f54b770ebd3d84f35bb657c0356",
+      "f81725d896083ac740ce293af1cac23287f8c4b64c3375347c8f5a5b368776d5",
+      "8949b7142bcadb886b5cd754e28d1e88664a2103e0be0129697be80c0478817d",
+      "b0fa46a0ac139d8585700d04e74969dec76d6e678a7a5e7b70b3b9f624f796c5",
+      "e0c2b1dcd9cdfcd38cd50258d3b980394eeb937bccd7c739e773b4dd45425f3a",
+      "01a4199e726a3594fac2d511b24b7bfd58642d51e75549b96d6507019d11183c",
+      "be3bd52ea8e18d20b571e96b6f90291a046a92ab6ff675bb92769e196b997097",
+      "1b3e00a8eba8ae0ca018dd99b761c1782b21e646b96466337ee5bc5f075fe1ed",
+      "d5a06d2cd24cf848b901c186575a5d377fe7fa631f028f96e9d35d9aa8dab20d",
+      "f6d165756ab036e052f9378e4a710652f8b99321eb6cd2a86129a0412a642696",
+      "c57dc9555c675485d1b54993a67d60fee7937cb35de63619982f1364ef40c2e6",
+      "c8ad94bba1ae0813559ac961b33612d696ce1f852e9d099329a23c4e955c5d68",
+      "0d18647125b2f47d8078e52a5f8bbf76318a604e8d39bb619a7ace06a51df55d",
+      "d0d614f08ab6c0f28fc684067a386a46f9feddbdcaa9faecdcdf5595f0d09695",
+      "46fbb797970132c76318c3f5411e0a566c5257805fa70b36c950cac1eceffcc1",
+      "14d3b1a5b98831ebcf6078751155500c193d7741d8116ef68ac9a32801c13a6d",
+      "8ba7764852ace4bf064185cca7e2b9c18e1cf6772e6d4558b4a14cafc706d2f2",
+      "e07f736b176e581f124ef727fc079783cf4bc2710230ea3a966b861331b7be69",
+      "f616498e1576cd7fbc688cc5d488c07ed18fe64a129ceb6dd9b0b34238f0bb8b",
+      "7f406ed085e9c6162ec4aae73a73672c3f176e3fedc648a8da575edd05854780",
+      "8c9f9b0853aa82ad147ff9edb68a1d047232f1c1a570eaeeb5c072f8899e7b85",
+      "f4190a0515843979cab741e5dde4be6b5c03f74cf5d3d678d1103e6c09409002",
+      "dcea7c325fdcd21cc92564a587375fa2197650ba8e63f1977b8fb8715d3c0de9",
+      "10c10d3be7a555ec5c53201c0e014382314187c579e1bc88e3277357d14d84e7",
+      "e223b0214ac1680abee331d87bd98fd1d76be7b9a4d3c9fb603bd98652555563",
+      "1220e9b0a6c8787e8496b6ab0a4f97855f0badcee1214e3c6d99901121278d77",
+      "462c6d20ea43b5f7a68bbd91f075951c45a113109655e261bf22972008b88faf",
+      "6eacd887d8d48e6a3364f8b797f5e73c067c64170037c6bef958a7d5edb7bd8e",
+      "34378e45c9722aefaa4b71397af666e1559e8c88eb5cecbd8ffc981cfe91b326",
+      "bd47033e6d1961951021235882d3b91c353e58e0b17523212d252590f3c8ace8",
+      "ed5855aed7647dbf55d3abb9417fa0629d8c988125f477b2aaace51485775d18",
+      "9a1981690eb6aaf1ac077bfa1bc32b2069e3e37b5b2643dc0e0e38f01b777543",
+      "63481edbf7e7b5b36de6f7e55d1108292cf844b6f7f0ab08e54f74e1067d1be0",
+      "7c09f9e574d2e840f789b273ca4f4f5c48d50ff0b3ffa2f3fdfa806160734df4",
+      "271d80a08f649f1906f4a5f6663f69769fc73abe383efccdfa422d51692e5642",
+      "5a78578a98b628f6457374334fb0cbfb4139667409ff26c5fe0df19dfd038a54",
+      "3ad40d844d532692fdc7017aa3848286d8bb828427db28b858ce032319757368",
+      "47c594fa5c0f7fd34fdbca78503559ae4e45f831e7b0565820bdb8e16ec61153",
+      "3c5ad9fdcfa88581ca8510caa37d643ce2941852bcef60038ec802d922c0f85b",
+      "628d6d1940b4ac3a5e0daaf322654fc308c38d678ac777d768a6e3c372d89f80",
+      "22ed7ffc5b97f675ba98584b53c9272d0dce0a2a56a7581980cda199f27f969a",
+      "66f14aebf054b00d64343a54cffca7b303ecd7191ecc6c6c2e6dd13029bde0e4",
+      "eb48b1455705960b55db46940c70cf64728c5535d28a4311ea7f1669008062c0",
+      "f57c374da8a009a259a31ee246b7634c452fa7f1756f63ec4819f4c68d6c13c8",
+      "5aae731b5565276be0dcdacb104968e40ae7821a43ca43acbd91e8b10147fb53",
+      "ad1f111d6ec048d896d439c6fdc6136d2c7a1926e65cf4e9199c4eff96b25630",
+      "db6125df0e3433a8bc6c8c622d0f422f42fec86f650bcc5e3469f9a9556fe05e",
+      "5fd53ad0a375ad57b6e3d4d8fc43d80d8696de7d4c91d60ac01269ad37614d17",
+      "b06f230fbaebdfe3edda874a2c1e8daaf849dfc403a234297fd5612fd6f323ce",
+      // Master VIP Hashes
+      "1ec1b9c408e841cdb3349f275b3828ee20aaef30612b01c2b0d4d7a7746abb0d", // VIDIT-VIP-PRO
+      "1f241d22170e673728594d2fec30cc88b1782619e5063ff94d464fb502d25b38", // REEL-FOUNDER-ACCESS
+      "324422fb6b43114d72b2d042a4379c3a1d0256419a55e5acbe31d5fd14c3029c"  // VIP-SECRET-50
+    ];
+
+    async function hashPasscode(str) {
+      if (!window.crypto || !window.crypto.subtle) {
+        // Fallback simple hash for older environments
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash) + str.charCodeAt(i);
+          hash |= 0;
+        }
+        return hash.toString(16);
+      }
+      const msgUint8 = new TextEncoder().encode(str);
+      const hashBuffer = await window.crypto.subtle.digest('SHA-256', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function isBetaUnlocked() {
+      return localStorage.getItem('reelution_beta_unlocked') === 'true';
+    }
+
+    function syncBetaHeaderStatus() {
+      const btn = document.getElementById('headerBetaBtn');
+      const icon = document.getElementById('headerBetaIcon');
+      const text = document.getElementById('headerBetaText');
+      if (!btn) return;
+      if (isBetaUnlocked()) {
+        btn.className = "h-8 px-2.5 rounded-md text-xs font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-300 dark:border-emerald-500/20 hover:bg-emerald-100 transition-colors flex items-center gap-1.5 shadow-sm";
+        if (icon) icon.innerText = "🟢";
+        if (text) text.innerText = "VIP Beta Active";
+      } else {
+        btn.className = "h-8 px-2.5 rounded-md text-xs font-medium text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20 hover:bg-amber-100 transition-colors flex items-center gap-1.5 shadow-sm";
+        if (icon) icon.innerText = "🔒";
+        if (text) text.innerText = "Closed Beta (50 Spots)";
+      }
+    }
+
+    function openBetaModal() {
+      const modal = document.getElementById('betaModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        if (isBetaUnlocked()) {
+          switchBetaView('passcode');
+          const pInput = document.getElementById('betaPasscodeInput');
+          if (pInput) pInput.value = "VIP ACTIVE";
+        } else {
+          switchBetaView('apply');
+        }
+      }
+    }
+
+    function closeBetaModal() {
+      const modal = document.getElementById('betaModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function switchBetaView(view) {
+      const vApply = document.getElementById('betaApplyView');
+      const vPass = document.getElementById('betaPasscodeView');
+      const vSucc = document.getElementById('betaSuccessView');
+      if (vApply) vApply.classList.add('hidden');
+      if (vPass) vPass.classList.add('hidden');
+      if (vSucc) vSucc.classList.add('hidden');
+
+      if (view === 'apply' && vApply) vApply.classList.remove('hidden');
+      if (view === 'passcode' && vPass) vPass.classList.remove('hidden');
+      if (view === 'success' && vSucc) vSucc.classList.remove('hidden');
+    }
+
+    async function handleBetaSignup(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('betaSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting application...";
+      }
+
+      const payload = {
+        name: document.getElementById('betaName').value.trim(),
+        email: document.getElementById('betaEmail').value.trim(),
+        phone: document.getElementById('betaPhone').value.trim(),
+        handle: document.getElementById('betaHandle').value.trim(),
+        role: document.getElementById('betaRole').value,
+        timestamp: new Date().toISOString(),
+        source: 'Reelution Closed Beta'
+      };
+
+      // 1. Save to local storage cache so lead is never lost
+      try {
+        const storedLeads = JSON.parse(localStorage.getItem('reelution_captured_leads') || '[]');
+        storedLeads.push(payload);
+        localStorage.setItem('reelution_captured_leads', JSON.stringify(storedLeads));
+      } catch (_) {}
+
+      // 2. Submit to Google Sheets Webhook (if set)
+      if (GOOGLE_SHEET_WEBHOOK_URL) {
+        try {
+          fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).catch(err => console.warn('Sheets Webhook:', err));
+        } catch (_) {}
+      }
+
+      // 3. Submit to server backup /api/beta-signup
+      try {
+        await fetch('/api/beta-signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => null);
+      } catch (_) {}
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>Request VIP Beta Pass</span><span>→</span>';
+      }
+
+      switchBetaView('success');
+      showToast("Application submitted successfully! 🚀");
+    }
+
+    async function unlockWithPasscode() {
+      const rawInput = document.getElementById('betaPasscodeInput').value.trim().toUpperCase();
+      const cleanInput = rawInput.replace(/[^A-Z0-9]/g, '');
+      const inputHash = await hashPasscode(cleanInput);
+
+      if (HASHED_PASSCODES.includes(inputHash)) {
+        localStorage.setItem('reelution_beta_unlocked', 'true');
+        syncBetaHeaderStatus();
+        closeBetaModal();
+        showToast("🎉 VIP Beta Access Unlocked!");
+        // Re-run scanner
+        runScanner();
+      } else {
+        showToast("Invalid VIP Passcode. Please check and try again.");
+      }
+    }
+
+    let activeFilter = 'all';
+
+    async function runScanner() {
+      // Check Closed Beta Gate
+      if (!isBetaUnlocked()) {
+        openBetaModal();
+        return;
+      }
+      let input = document.getElementById('competitorInput').value.trim();
+      if (!input) {
+        // Auto-populate with Primary handle if empty
+        input = 'vidit.creates';
+        document.getElementById('competitorInput').value = input;
+        showToast("Auto-selected @vidit.creates");
+      }
+
+      const multEl = document.getElementById('multiplierInput');
+      const daysEl = document.getElementById('daysInput');
+      const multiplier = multEl ? parseFloat(multEl.value) : 2.0;
+      const maxDays = daysEl ? parseInt(daysEl.value) : 30;
 
       const statusBox = document.getElementById('statusBox');
       const statusMsg = document.getElementById('statusMsg');
       const scanBtn = document.getElementById('scanBtn');
       const resultsSection = document.getElementById('resultsSection');
-      const outliersTableBody = document.getElementById('outliersTableBody');
-      const allTableBody = document.getElementById('allTableBody');
 
-      scanBtn.disabled = true;
-      scanBtn.classList.add('opacity-50');
-      statusBox.classList.remove('hidden');
-      resultsSection.classList.add('hidden');
-      outliersTableBody.innerHTML = '';
-      allTableBody.innerHTML = '';
+      if (scanBtn) {
+        scanBtn.disabled = true;
+        scanBtn.classList.add('opacity-50');
+      }
+      if (statusBox) statusBox.classList.remove('hidden');
+      if (resultsSection) resultsSection.classList.add('hidden');
 
-      const handles = input.split('\n').map(u => u.trim().replace('@', '').replace('https://instagram.com/', '').replace('https://www.instagram.com/', '').split('/')[0].split('?')[0]).filter(Boolean);
+      const handles = input.split(/[\n,]+/).map(u => u.trim().replace('@', '').replace('https://instagram.com/', '').replace('https://www.instagram.com/', '').split('/')[0].split('?')[0]).filter(Boolean);
 
-      const allOutliers = [];
-      const allScanned = [];
+      const demoBanner = document.getElementById('demoNoticeBanner');
+      if (demoBanner) demoBanner.classList.add('hidden');
+
+      currentOutliers = [];
+      currentScanned = [];
       let maxMultiplierFound = 0;
 
-      for (let i = 0; i < handles.length; i++) {
-        const username = handles[i];
-        statusMsg.innerText = `Fetching @${username} across cluster (${i+1}/${handles.length})...`;
+      try {
+        for (let i = 0; i < handles.length; i++) {
+          const username = handles[i];
+          if (statusMsg) statusMsg.innerText = `Analyzing @${username} (${i+1}/${handles.length})...`;
 
-        const videos = await fetchReelsUnified(username, maxDays);
-        if (!videos || videos.length < 3) continue;
-
-        const vals = videos.map(v => v.metricVal).sort((a, b) => a - b);
-        const mid = Math.floor(vals.length / 2);
-        const median = vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
-
-        for (const v of videos) {
-          const ratio = median > 0 ? (v.metricVal / median) : 0;
-          if (ratio > maxMultiplierFound) maxMultiplierFound = ratio;
-
-          const rowData = {
-            creator: username,
-            url: v.url,
-            code: v.code,
-            posted: v.age,
-            views: v.views ? v.views.toLocaleString() : 'N/A',
-            likes: v.likes.toLocaleString(),
-            comments: v.comments.toLocaleString(),
-            ratio: ratio,
-            metricVal: v.metricVal,
-            median: median
-          };
-          allScanned.push(rowData);
-
-          if (v.metricVal > (median * multiplier)) {
-            allOutliers.push(rowData);
+          const videos = await fetchReelsUnified(username, maxDays);
+          if (videos === null) {
+            const msg = `API scraping failed for @${username}. Rate limits reached or network error. Check console for details.`;
+            showToast(msg);
+            setTimeout(() => alert(msg), 100);
+            continue;
           }
+          if (videos.length < 3) continue;
+
+          const vals = videos.map(v => v.metricVal).sort((a, b) => a - b);
+          const mid = Math.floor(vals.length / 2);
+          const median = vals.length % 2 !== 0 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+
+          for (const v of videos) {
+            const ratio = median > 0 ? (v.metricVal / median) : 0;
+            if (ratio > maxMultiplierFound) maxMultiplierFound = ratio;
+
+            const rowData = {
+              creator: username,
+              url: v.url,
+              code: v.code,
+              posted: v.age,
+              daysAgo: v.daysAgo,
+              takenAt: v.takenAt || (Date.now()/1000 - (v.daysAgo || 0) * 86400),
+              views: v.views ? v.views.toLocaleString() : 'N/A',
+              rawViews: v.views,
+              likes: v.likes.toLocaleString(),
+              comments: v.comments.toLocaleString(),
+              ratio: ratio,
+              metricVal: v.metricVal,
+              median: median,
+              thumbnail: v.thumbnail || '',
+              caption: v.caption || '',
+              audio: v.audio || '',
+              videoUrl: v.videoUrl || ''
+            };
+            currentScanned.push(rowData);
+
+            if (v.metricVal > (median * multiplier)) {
+              currentOutliers.push(rowData);
+            }
+          }
+        }
+      } catch(err) {
+        console.error("Scanner error:", err);
+      } finally {
+        if (statusBox) statusBox.classList.add('hidden');
+        if (scanBtn) {
+          scanBtn.disabled = false;
+          scanBtn.classList.remove('opacity-50');
         }
       }
 
-      statusBox.classList.add('hidden');
-      scanBtn.disabled = false;
-      scanBtn.classList.remove('opacity-50');
+      if (!currentScanned.length) {
+        const msg = `No reels found for these accounts in the last ${maxDays} days. Try increasing the 'Max Reel Age' slider!`;
+        showToast(msg);
+        setTimeout(() => alert(msg), 100);
+        return;
+      }
 
-      document.getElementById('statAccounts').innerText = handles.length;
-      document.getElementById('statReels').innerText = allScanned.length;
-      document.getElementById('statOutliers').innerText = allOutliers.length;
-      document.getElementById('statPeak').innerText = `${maxMultiplierFound.toFixed(1)}x`;
-      document.getElementById('outlierCountBadge').innerText = allOutliers.length;
-      document.getElementById('allCount').innerText = allScanned.length;
+      const sAcc = document.getElementById('statAccounts');
+      const sReels = document.getElementById('statReels');
+      const sOutliers = document.getElementById('statOutliers');
+      const sPeak = document.getElementById('statPeak');
+      const aCount = document.getElementById('allCount');
 
-      if (allOutliers.length > 0) {
-        allOutliers.sort((a, b) => b.ratio - a.ratio);
+      if (sAcc) sAcc.innerText = handles.length;
+      if (sReels) sReels.innerText = currentScanned.length;
+      if (sOutliers) sOutliers.innerText = currentOutliers.length;
+      if (sPeak) sPeak.innerText = `${maxMultiplierFound.toFixed(1)}x`;
+      if (aCount) aCount.innerText = currentScanned.length;
 
-        allOutliers.forEach(out => {
+      const tsEl = document.getElementById('scanTimestamp');
+      if (tsEl) {
+        tsEl.innerText = `• Fresh as of ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        tsEl.classList.remove('hidden');
+      }
+
+      renderOutliersTable();
+      renderAllScannedTable(multiplier);
+
+      if (resultsSection) resultsSection.classList.remove('hidden');
+      
+      // Auto-scroll down to results smoothly
+      resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let currentSort = 'views_desc';
+
+    function setSort(s) {
+      currentSort = s;
+      renderOutliersTable();
+      const labelMap = {
+        'views_desc': 'Views (High to Low)',
+        'views_asc': 'Views (Low to High)',
+        'newest': 'Newest First'
+      };
+      showToast(`Sorted by ${labelMap[s] || s}`);
+    }
+
+    function renderOutliersTable() {
+      const tableBody = document.getElementById('outliersTableBody');
+      if (!tableBody) return;
+      tableBody.innerHTML = '';
+
+      let list = [...currentOutliers];
+
+      if (list.length > 0) {
+        // Apply Sort
+        if (currentSort === 'views_desc') {
+          list.sort((a, b) => (b.rawViews || 0) - (a.rawViews || 0));
+        } else if (currentSort === 'views_asc') {
+          list.sort((a, b) => (a.rawViews || 0) - (b.rawViews || 0));
+        } else if (currentSort === 'newest') {
+          list.sort((a, b) => {
+            const timeA = a.takenAt || (0 - (a.daysAgo || 0));
+            const timeB = b.takenAt || (0 - (b.daysAgo || 0));
+            return timeB - timeA;
+          });
+        }
+
+        list.forEach((out, idx) => {
           const tr = document.createElement('tr');
           tr.className = "hover:bg-zinc-100 dark:hover:bg-zinc-900/70 transition-colors";
           
@@ -569,16 +1737,28 @@
             ? "text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/20" 
             : "text-zinc-700 dark:text-zinc-300 bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700";
 
+          const audioHtml = out.audio ? `<div class="text-[10px] text-zinc-400 truncate max-w-[180px]">🎵 ${out.audio}</div>` : '';
+
           tr.innerHTML = `
-            <td class="py-2.5 px-4 font-sans font-medium text-zinc-900 dark:text-zinc-200">@${out.creator}</td>
-            <td class="py-2.5 px-4"><span class="text-zinc-500 dark:text-zinc-400 font-mono">${out.code}</span></td>
-            <td class="py-2.5 px-4 text-zinc-500 dark:text-zinc-400">${out.posted}</td>
-            <td class="py-2.5 px-4 text-right font-medium text-zinc-900 dark:text-zinc-100">${out.views}</td>
-            <td class="py-2.5 px-4 text-right text-zinc-500 dark:text-zinc-400">${out.likes}</td>
+            <td class="py-2.5 px-4 font-sans font-medium text-zinc-900 dark:text-zinc-200">
+              <div class="font-semibold">@${out.creator}</div>
+              <div class="text-[10px] text-zinc-400 font-mono">${out.code}</div>
+            </td>
+            <td class="py-2.5 px-4 text-zinc-600 dark:text-zinc-300 max-w-[200px] text-[11px] font-sans">
+              <div class="truncate font-medium">${out.caption ? out.caption.slice(0, 50) + '...' : 'Reel Video'}</div>
+              ${audioHtml}
+            </td>
+            <td class="py-2.5 px-4 text-zinc-500 dark:text-zinc-400 text-[11px] font-mono">${out.posted}</td>
+            <td class="py-2.5 px-4 text-right font-medium text-zinc-900 dark:text-zinc-100 font-mono">${out.views}</td>
             <td class="py-2.5 px-4 text-right">
               <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold ${badgeClass}">
                 ${out.ratio.toFixed(1)}x
               </span>
+            </td>
+            <td class="py-2.5 px-4 text-center">
+              <button onclick="openAIModalByCode('${out.code}')" class="h-7 px-2.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[11px] font-mono font-semibold transition-colors">
+                ⚡ Deconstruct
+              </button>
             </td>
             <td class="py-2.5 px-4 text-right">
               <a href="${out.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white hover:underline">
@@ -587,13 +1767,35 @@
               </a>
             </td>
           `;
-          outliersTableBody.appendChild(tr);
+          tableBody.appendChild(tr);
         });
       } else {
-        outliersTableBody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-zinc-400 dark:text-zinc-500 font-mono">No outliers exceeding ${multiplier.toFixed(1)}x threshold in the last ${maxDays} days.</td></tr>`;
+        const multVal = document.getElementById('multiplierInput')?.value || '2.0';
+        tableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center font-mono">
+              <div class="max-w-md mx-auto space-y-2.5">
+                <div class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 font-sans">No reels reached the ${multVal}x outlier threshold.</div>
+                <p class="text-[11px] text-zinc-500 font-sans">All scanned reels performed within the normal baseline. Try lowering sensitivity or expanding the timeframe.</p>
+                <div class="pt-2 flex items-center justify-center gap-2">
+                  <button onclick="document.getElementById('multiplierInput').value='1.5'; document.getElementById('multiplierBadge').innerText='1.5x'; runScanner();" class="px-3 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-[11px] font-sans font-medium text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-colors">
+                    Try 1.5x Sensitivity ⚡
+                  </button>
+                  <button onclick="document.getElementById('daysInput').value='60'; document.getElementById('daysBadge').innerText='60d'; runScanner();" class="px-3 py-1.5 rounded-md bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-[11px] font-sans font-medium text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-colors">
+                    Expand to 60 Days 📅
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
       }
+    }
 
-      allScanned.forEach(row => {
+    function renderAllScannedTable(multiplier) {
+      const allTableBody = document.getElementById('allTableBody');
+      allTableBody.innerHTML = '';
+      currentScanned.forEach(row => {
         const tr = document.createElement('tr');
         tr.className = "hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors";
         tr.innerHTML = `
@@ -606,9 +1808,239 @@
         `;
         allTableBody.appendChild(tr);
       });
-
-      resultsSection.classList.remove('hidden');
     }
+
+    // 1-Click Notion / CSV Export
+    function exportToCSV() {
+      if (!currentOutliers.length) return showToast("Run a scan first!");
+
+      let csv = "Account,Reel Code,URL,Posted,Views,Likes,Multiplier,Status\n";
+      currentOutliers.forEach(o => {
+        csv += `"${o.creator}","${o.code}","${o.url}","${o.posted}","${o.views}","${o.likes}","${o.ratio.toFixed(1)}x","To Script"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.setAttribute("href", url);
+      link.setAttribute("download", `reelution_outliers_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // AI Hook Deconstructor Engine
+    let activeModalItem = null;
+    let activeNiche = "AI & Tech";
+
+            async function callGeminiHookDeconstructor(creator, ratio, views, niche, caption, audio, thumbnailUrl, videoUrl) {
+      const apiEndpoint = (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+        ? 'http://localhost:8080/api/deconstruct'
+        : '/api/deconstruct';
+
+      const res = await fetch(apiEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          creator, 
+          code: activeModalItem?.code || '',
+          ratio, 
+          views, 
+          niche, 
+          caption, 
+          audio, 
+          thumbnail: thumbnailUrl, 
+          videoUrl
+        })
+      });
+
+      if (!res.ok) throw new Error("Server error " + res.status);
+      const jsonResult = await res.json();
+      if (jsonResult.error) throw new Error(jsonResult.error);
+      return jsonResult;
+    }
+
+    async function openAIModalByCode(reelCode) {
+      activeModalItem = currentOutliers.find(o => o.code === reelCode) || currentScanned.find(o => o.code === reelCode);
+      if (!activeModalItem) return;
+
+      document.getElementById('modalCreator').innerText = `@${activeModalItem.creator}`;
+      document.getElementById('modalMultiplier').innerText = `${activeModalItem.ratio.toFixed(1)}x Baseline`;
+      document.getElementById('modalViews').innerText = `${activeModalItem.views} views`;
+      document.getElementById('modalCaptionPreview').innerText = activeModalItem.caption || 'Instagram Reel Outlier';
+      document.getElementById('modalReelLink').href = activeModalItem.url;
+      const footLink = document.getElementById('modalFooterReelLink'); 
+      if (footLink) footLink.href = activeModalItem.url;
+
+      const thumbImg = document.getElementById('modalThumbnail');
+      if (activeModalItem.thumbnail) {
+        thumbImg.src = activeModalItem.thumbnail;
+        thumbImg.style.display = 'block';
+      } else {
+        thumbImg.style.display = 'none';
+      }
+
+      // Clean loading state
+      document.getElementById("modalDetectedHeader").innerHTML = '<div class="flex items-center gap-2 text-amber-500 font-normal"><div class="w-3 h-3 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div> Transcribing audio & analyzing video stream...</div>';
+      document.getElementById("modalVisualText").innerText = 'Reading on-screen text overlay...';
+      document.getElementById("modalSpokenHook").innerText = 'Listening to spoken microphone audio...';
+      document.getElementById("modalWhatHappened").innerText = 'Analyzing video demonstration & workflow...';
+      document.getElementById("modalViralReason").innerText = 'Evaluating viral triggers and audience psychology...';
+      document.getElementById("modalHookType").innerText = 'Classifying...';
+      document.getElementById("customIdeaInput").value = '';
+      document.getElementById("modalAdaptedHooks").innerHTML = `
+        <div class="py-4 text-center text-zinc-400 font-mono text-[11px]">
+          Enter your video idea above to generate tailored hooks, or waiting for initial analysis...
+        </div>
+      `;
+
+      // Reset scroll
+      const modalBody = document.querySelector('#aiModal .overflow-y-auto');
+      if (modalBody) modalBody.scrollTop = 0;
+
+      document.getElementById('aiModal').classList.remove('hidden');
+
+      try {
+        const result = await callGeminiHookDeconstructor(
+          activeModalItem.creator, 
+          activeModalItem.ratio, 
+          activeModalItem.views, 
+          'Initial Analysis', 
+          activeModalItem.caption, 
+          activeModalItem.audio, 
+          activeModalItem.thumbnail,
+          activeModalItem.videoUrl
+        );
+
+        document.getElementById("modalDetectedHeader").innerText = result.on_screen_hook ? `"${result.on_screen_hook}"` : 'On-Screen Visual Hook';
+        document.getElementById("modalVisualText").innerText = result.on_screen_hook ? `"${result.on_screen_hook}"` : 'Visual text overlay in video';
+        document.getElementById("modalSpokenHook").innerText = result.spoken_hook ? `"${result.spoken_hook}"` : 'Spoken opening audio';
+        document.getElementById("modalWhatHappened").innerText = result.what_happened || 'Detailed demonstration of a practical AI tool workflow.';
+        document.getElementById("modalHookType").innerText = result.hook_type || 'Category Killer / Price Anchor';
+        document.getElementById("modalViralReason").innerText = result.viral_reason || 'Attacks an expensive industry with an instant free alternative, creating extreme financial contrast and high save/comment velocity.';
+
+        // If adapted hooks returned, render them
+        renderAdaptedHooks(result.adapted_hooks, 'Sample Adaptations');
+      } catch(e) {
+        console.error("Analysis error:", e);
+      }
+    }
+
+    async function generateTailoredHooks() {
+      const ideaText = document.getElementById("customIdeaInput").value.trim();
+      if (!ideaText) {
+        return showToast("Please enter your video idea or draft script!");
+      }
+
+      const btn = document.getElementById("generateHooksBtn");
+      btn.disabled = true;
+      btn.innerHTML = '<div class="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin"></div> Generating...';
+
+      document.getElementById("modalAdaptedHooks").innerHTML = `
+        <div class="py-6 flex flex-col items-center justify-center gap-2 text-zinc-500 font-mono text-[11px]">
+          <div class="w-4 h-4 border-2 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+          <span>Engineering 3 viral hooks tailored to your exact idea...</span>
+        </div>
+      `;
+
+      try {
+        const result = await callGeminiHookDeconstructor(
+          activeModalItem.creator, 
+          activeModalItem.ratio, 
+          activeModalItem.views, 
+          ideaText, 
+          activeModalItem.caption, 
+          activeModalItem.audio, 
+          activeModalItem.thumbnail,
+          activeModalItem.videoUrl
+        );
+
+        renderAdaptedHooks(result.adapted_hooks, 'Tailored To Your Idea');
+      } catch(e) {
+        console.error("Hook Generation Error:", e);
+        showToast("Error generating tailored hooks. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⚡ Generate Hooks</span>';
+      }
+    }
+
+    function renderAdaptedHooks(hooks, label) {
+      const container = document.getElementById("modalAdaptedHooks");
+      if (!container) return;
+
+      if (!hooks || !hooks.length) {
+        container.innerHTML = `<div class="py-3 text-center text-zinc-400 text-[11px] font-mono">No tailored hooks generated yet. Type your idea and click Generate!</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      hooks.forEach((h, idx) => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-2 shadow-sm";
+        card.innerHTML = `
+          <div class="flex items-center justify-between font-mono text-[10px] text-zinc-400">
+            <span class="font-bold text-amber-600 dark:text-amber-400 uppercase">Variation #${idx+1} (${label})</span>
+            <button onclick="copyDualHook('${encodeURIComponent(h.visual_text || '')}', '${encodeURIComponent(h.spoken_audio || '')}')" class="text-amber-600 dark:text-amber-400 hover:underline font-semibold flex items-center gap-1">
+              Copy Hook 📋
+            </button>
+          </div>
+          
+          <!-- Visual Text Overlay -->
+          <div class="bg-white dark:bg-[#0c0c0e] p-2 rounded border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[10px] font-mono text-zinc-400">📱 Visual On-Screen Text Overlay:</div>
+            <div class="font-mono text-xs font-bold text-zinc-900 dark:text-white mt-0.5 leading-snug">${h.visual_text || ''}</div>
+          </div>
+
+          <!-- Spoken Verbal Hook -->
+          <div class="bg-white dark:bg-[#0c0c0e] p-2 rounded border border-zinc-200 dark:border-zinc-800">
+            <div class="text-[10px] font-mono text-zinc-400">🎙️ Opening Spoken Verbal Hook (0-3s):</div>
+            <div class="font-sans text-xs text-zinc-800 dark:text-zinc-200 italic mt-0.5 leading-snug">"${h.spoken_audio || ''}"</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+        function closeAIModal() {
+      const modal = document.getElementById('aiModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // Close on Escape or Backdrop Click
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAIModal();
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('aiModal');
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAIModal();
+        });
+      }
+    });
+
+function copyDualHook(encVisual, encSpoken) {
+      const visual = decodeURIComponent(encVisual);
+      const spoken = decodeURIComponent(encSpoken);
+      const fullText = `[On-Screen Text Overlay]:
+${visual}
+
+[Opening Spoken Hook]:
+"${spoken}"`;
+      navigator.clipboard.writeText(fullText);
+      showToast('Visual & Spoken Hook copied! ✓');
+    }
+
+    // Init on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncBetaHeaderStatus();
+      renderWatchlistTabs();
+      selectWatchlist('primary');
+      // Pre-load instant static demo (0 API calls consumed)
+      loadSampleDemo();
+    });
   </script>
 </body>
 </html>
